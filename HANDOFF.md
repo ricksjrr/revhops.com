@@ -27,6 +27,33 @@ commit, 72 files tracked, `tools/node_modules` and `.DS_Store` ignored. So:
 
 ---
 
+## 21 November: /media-kit
+
+**`/media-kit` is new**, `media-kit.html`, built from `mediaKit` in
+`tools/build-pages.js`. Partnerships James is running require one. Six
+sections: boilerplate in three lengths with copy buttons and a facts list,
+the founder (headshot download, two bio lengths), the four logo files with
+do and don't, the six colours and two typefaces, the HubSpot and Pipedrive
+tiers, and four ways to work together with a mailto button.
+
+- **No audience numbers**, James' call. If they go in later, date them.
+- **Linked from the footer's legal line**, between Privacy Policy and
+  LLMs.txt, in `footer()` and in `index.html`. Four links no longer fit a
+  phone, so under 560px the slashes hide and the gap separates them.
+  Also listed in `llms.txt`.
+- **The ZIP is generated.** `buildMediaKitZip()` writes
+  `assets/media-kit/revhops-media-kit.zip` on every build from the same
+  arrays as the page (four logos, `james-ricks-headshot.jpg`, and a text
+  file of the copy). Deterministic, so an unchanged kit is not rewritten.
+  Needs the `zip` command, which macOS has.
+- **The reversed logos depart from the brand sheet** ("never reverse").
+  Offered second and labelled for dark backgrounds only, the same exception
+  the footer already makes.
+- **`assets/js/media-kit.js`** runs the copy buttons and is in the STAMP hash.
+- **Ike's testimonial was folded into `CASES`.** Blake Hardison's quote went
+  into the HTML by hand on 3 November (f5ad89e) and the next build would
+  have put the placeholder back.
+
 ## 17 September, ninth pass: the trailing slash, and a suite that would have caught it
 
 The site went live and every section page answered at a trailing slash:

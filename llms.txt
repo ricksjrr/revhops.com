@@ -58,6 +58,8 @@ between roughly 10 and 500 employees in the US and Europe.
 - [Schedule a call](https://revhops.com/call) — the booking page
 - [Terms of Service](https://revhops.com/terms)
 - [Privacy Policy](https://revhops.com/privacy)
+- [Media kit](https://revhops.com/media-kit) — company boilerplate, founder bio
+  and headshot, logos, brand colors and type, and ways to partner
 
 ## Services
 

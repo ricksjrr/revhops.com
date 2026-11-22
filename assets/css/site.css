@@ -657,6 +657,14 @@ main > section > .shell {
 /* aria-hidden in the markup: it is punctuation, not a list item, and a
    screen reader reading "slash" between three links helps nobody */
 .footer-legal-sep { color: var(--on-navy-faint); opacity: .55; user-select: none; }
+/* Four links since the media kit joined on 21 November, which is one more
+   than a phone fits on a line. Wrapped, a slash was left hanging at the end
+   of the first row, so on a phone the slashes go and the gap does the
+   separating instead. */
+@media (max-width: 560px) {
+  .footer-legal { gap: 6px 18px; }
+  .footer-legal-sep { display: none; }
+}
 
 /* ---------- reveal on scroll ---------- */
 .reveal {
@@ -7292,4 +7300,343 @@ div.res-card .res-go { color: var(--muted); }
 @media (min-width: 901px) {
   .page-hero-media.is-mark .page-hero-mark-link img.mark-light,
   .page-hero-media.is-mark .page-hero-mark-link img.mark-dark { max-width: min(340px, 78%); }
+}
+
+/* ==========================================================================
+   /MEDIA-KIT, added 21 November 2026
+
+   Boilerplate to copy, the founder, the logos, the colours and type, and the
+   two partner tiers. Built on the panel card's own surface (--card-veil, one
+   hairline, the card radius) so it reads as the same site rather than a
+   brand sheet pasted into it.
+
+   TWO THINGS ARE PINNED, NOT THEMED, on purpose. The logo plates and the
+   colour chips are samples of the brand as it is printed, so they keep their
+   literal colours in both themes. Everything else follows the tokens, and
+   the only dark rules are the two that keep those samples legible.
+   ========================================================================== */
+.mk-body { margin-top: clamp(22px, 2.6vw, 34px); }
+
+/* a download, so the arrow points down and drops rather than sliding right */
+.text-link.mk-dl:hover .arrow { transform: translateY(3px); }
+
+/* ---------- the copy button ----------
+   A small plate, not a .btn: boxed buttons on this site mean booking or
+   requesting, and this does neither. Same plate tokens as the form fields,
+   so it inverts with the theme. */
+.mk-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid var(--plate-line);
+  border-radius: var(--radius-sm);
+  background: var(--plate);
+  color: var(--ink-strong);
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: .78rem;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color .25s var(--ease);
+}
+.mk-copy:hover, .mk-copy.is-copied { border-color: var(--ink-strong); }
+.mk-copy:focus-visible { outline: 2px solid var(--ink-strong); outline-offset: 2px; }
+
+.mk-meta { font-size: .78rem; line-height: 1.4; color: var(--muted); }
+
+/* ---------- how to describe us: the blurbs, and the facts beside them ---------- */
+.mk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: start;
+}
+@media (max-width: 900px) { .mk-split { grid-template-columns: minmax(0, 1fr); } }
+
+.mk-blurbs { display: flex; flex-direction: column; gap: clamp(14px, 1.5vw, 20px); }
+.mk-blurb {
+  background: var(--card-veil);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+          backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2vw, 26px);
+}
+.mk-blurb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mk-blurb-label {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.mk-blurb-count {
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: .78rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.mk-blurb-text { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--body); }
+
+/* The facts: a label in the heading face over its value, a hairline between
+   rows. Sentence case, not tracked capitals, for the reason there are no
+   eyebrows anywhere else on the site. */
+.mk-facts { margin: 0; display: flex; flex-direction: column; }
+.mk-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.mk-facts div:first-child { border-top: 0; padding-top: 2px; }
+.mk-facts dt {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .84rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.mk-facts dd { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--body); }
+.mk-facts a {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--plate-line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .25s var(--ease);
+}
+.mk-facts a:hover { text-decoration-color: currentColor; }
+
+/* ---------- the founder ----------
+   The /about card, with the headshot download and LinkedIn side by side at
+   its foot. .team-social pins itself to the bottom of a card with
+   margin-top: auto; inside this row that job belongs to the row. */
+.mk-card-links {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+.mk-card-links .team-social { margin-top: 0; padding-top: 0; }
+
+/* ---------- logos ---------- */
+.mk-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+@media (max-width: 700px) { .mk-logos { grid-template-columns: minmax(0, 1fr); } }
+.mk-logo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card-veil);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+/* PINNED: white under the navy marks, navy under the white ones, in both
+   themes, because the plate is the background the file was made for. */
+.mk-logo-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 7;
+  background: #FFFFFF;
+}
+.mk-logo-plate.is-dark { background: #304157; }
+.mk-logo-plate img { display: block; height: auto; }
+.mk-logo-plate.is-lockup img { width: min(56%, 300px); }
+.mk-logo-plate.is-icon img { width: clamp(60px, 7vw, 96px); }
+.mk-logo-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 24px);
+}
+.mk-logo-title, .mk-cred-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.02rem, .95rem + .38vw, 1.18rem);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.mk-logo-use, .mk-cred-copy, .mk-font-use {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--body);
+}
+.mk-logo-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.mk-rules { margin-top: clamp(16px, 1.8vw, 24px); }
+
+/* ---------- colors ---------- */
+.mk-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+@media (max-width: 1000px) { .mk-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px)  { .mk-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mk-swatch { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+/* PINNED, and given an inner hairline so Paper does not vanish into the page
+   on light and Navy does not vanish into it on dark. */
+.mk-swatch-chip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 7px;
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px rgba(28, 38, 53, .1);
+}
+:root[data-theme="dark"] .mk-swatch-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.mk-swatch-name {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+/* flex: 1 so a role that wraps (Warm's) pushes nothing out of line: the hex
+   and RGB sit level across the row */
+.mk-swatch-role { flex: 1; margin: 0; font-size: .84rem; line-height: 1.5; color: var(--body); }
+.mk-hex { margin-top: 3px; letter-spacing: .02em; }
+
+/* ---------- type ---------- */
+.mk-fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+  margin-top: clamp(28px, 3.4vw, 44px);
+}
+@media (max-width: 760px) { .mk-fonts { grid-template-columns: minmax(0, 1fr); } }
+.mk-font, .mk-cred {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  padding: clamp(18px, 2vw, 26px);
+  background: var(--card-veil);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+          backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.mk-font-sample {
+  flex: none;
+  min-width: 1.3em;
+  font-size: clamp(3rem, 2.4rem + 2.4vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.mk-font-head { font-family: var(--font-head); font-weight: 700; }
+.mk-font-text { font-family: var(--font-body); font-weight: 400; }
+.mk-font-body, .mk-cred-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.mk-font-name {
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+/* ---------- partner credentials ---------- */
+.mk-creds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+@media (max-width: 860px) { .mk-creds { grid-template-columns: minmax(0, 1fr); } }
+.mk-cred-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 10vw, 132px);
+  height: clamp(92px, 10vw, 132px);
+}
+.mk-cred-mark img {
+  grid-area: 1 / 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+/* both files in the markup, one shown, as on /pipedrive's header mark */
+.mk-cred-mark .mark-dark { display: none; }
+:root[data-theme="dark"] .mk-cred-mark .mark-light { display: none; }
+:root[data-theme="dark"] .mk-cred-mark .mark-dark  { display: block; }
+.mk-note {
+  margin: clamp(14px, 1.6vw, 20px) 0 0;
+  max-width: 72ch;
+  font-size: .86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- the four ways ----------
+   Exactly two across. .pcards-2 is auto-fit at 380px, which fits three on a
+   wide screen and leaves the fourth card alone on a row of its own. */
+.pcards.mk-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .pcards.mk-ways { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- the ask under the four ways ---------- */
+.mk-ask {
+  margin-top: clamp(16px, 1.8vw, 24px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.4vw, 32px);
+  background: var(--card-veil);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+          backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.mk-ask p {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.02rem, .95rem + .38vw, 1.24rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  /* a phone: the badge sits above its words rather than squeezing them */
+  .mk-cred { flex-direction: column; align-items: flex-start; }
+  .mk-font { gap: 16px; }
 }

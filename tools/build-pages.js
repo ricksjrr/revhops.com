@@ -48,7 +48,8 @@ var ROOT = path.resolve(__dirname, '..');
 var STAMP = (function () {
   var h = require('crypto').createHash('sha1');
   ['assets/css/site.css', 'assets/js/site.js', 'assets/js/maturity-slider.js',
-   'assets/js/puzzle.js', 'assets/js/hop.js', 'assets/js/contact.js']
+   'assets/js/puzzle.js', 'assets/js/hop.js', 'assets/js/contact.js',
+   'assets/js/media-kit.js']
     .forEach(function (f) { h.update(fs.readFileSync(path.join(ROOT, f))); });
   return h.digest('hex').slice(0, 10);
 })();
@@ -365,6 +366,8 @@ function footer(p) {
 '        <a href="/terms">Terms of Service</a>\n' +
 '        <span class="footer-legal-sep" aria-hidden="true">/</span>\n' +
 '        <a href="/privacy">Privacy Policy</a>\n' +
+'        <span class="footer-legal-sep" aria-hidden="true">/</span>\n' +
+'        <a href="/media-kit">Media kit</a>\n' +
 '        <span class="footer-legal-sep" aria-hidden="true">/</span>\n' +
 '        <a href="' + a + 'llms.txt">LLMs.txt</a>\n' +
 '      </nav>\n' +
@@ -912,9 +915,11 @@ var CASES = [
           ['6 weeks', 'Assessment to trained and live', '']
         ]
       },
-      /* the quote is the one thing still outstanding, so it keeps the
-         bracketed placeholder the other four have */
+      /* Blake's words arrived on 3 November and went into the HTML by hand
+         (f5ad89e). Folded back in here on 21 November, when the media kit
+         rebuild would otherwise have put the placeholder back. */
       quote: {
+        text: 'RevHops is the best of the best. James is an expert at his craft and works with the highest degree of integrity. He is someone who has helped my business tremendously. Not only do I give him the highest endorsement possible, but I trust him explicitly to help my business grow.',
         cite: 'Blake Hardison <span class="sep">|</span> CEO, Ike Commercial Real Estate',
         photo: 'assets/img/case-studies/blake-hardison.webp'
       }
@@ -4773,6 +4778,406 @@ function hubPage(h) {
 
 /* ---------- write everything ---------- */
 
+/* ---------- /media-kit ----------
+   Added 21 November 2026, because the partnerships James is running ask for
+   a media kit page. Everything a partner needs to write about RevHops or put
+   the logo next to theirs: boilerplate in three lengths, the founder, the
+   logos and how to use them, the colours and type, the two partner tiers,
+   and the four ways to work together.
+
+   NO AUDIENCE NUMBERS, by James' call. Most media kits carry follower and
+   subscriber counts and this one does not. If they ever go in, they are
+   typed figures that go stale, so give them a date beside them.
+
+   LINKED FROM THE LEGAL LINE in the footer, between Privacy Policy and
+   LLMs.txt, not from a link column. That is in footer() above AND in
+   index.html's hand-maintained copy: change one, change the other.
+
+   THE WORDS ON THE PAGE AND THE WORDS IN THE ZIP ARE ONE COPY. MK_ABOUT,
+   MK_BIO, MK_FACTS, MK_COLORS, MK_FONTS and the logo rules feed both the
+   page and the text file inside assets/media-kit/revhops-media-kit.zip,
+   which buildMediaKitZip() at the foot of this file rewrites on every run.
+   Edit the words here and both follow. The zip is deterministic (one fixed
+   timestamp, one fixed order, UTC), so a build that changes nothing leaves
+   it byte-identical and git sees nothing.
+
+   THE REVERSED LOGOS ARE A DEPARTURE FROM THE BRAND SHEET, which says never
+   reverse the logo. The site already puts the white lockup on the navy
+   footer, and a partner placing us on a dark slide will otherwise recolour
+   the navy file themselves, which is worse. Offered second, and labelled
+   for dark backgrounds only.
+
+   THE PARTNER BADGES ARE NOT IN THE DOWNLOAD. They are HubSpot's and
+   Pipedrive's artwork. The page shows them and links to where each claim
+   can be checked. */
+
+var MK_ABOUT = [
+  { id: 'mk-about-line', label: 'One line',
+    text: 'RevHops is a revenue operations consultancy and HubSpot Platinum Solutions Partner based in Phoenix, Arizona.' },
+  { id: 'mk-about-short', label: 'Short',
+    text: 'RevHops is a revenue operations consultancy and HubSpot Platinum Solutions Partner based in Phoenix, Arizona. ' +
+          'We design, build and maintain the systems revenue teams run on: CRM, lifecycle, automation, integrations and reporting. ' +
+          'The people who scope the work are the people who do it.' },
+  { id: 'mk-about-full', label: 'Full',
+    text: 'RevHops is a revenue operations consultancy in Phoenix, Arizona, a HubSpot Platinum Solutions Partner and an Authorized Pipedrive Partner. ' +
+          'We design, build, clean up and maintain the systems revenue teams run on: CRM, lifecycle, automation, integrations and reporting. ' +
+          'Clients are B2B companies of roughly 10 to 500 people in the US and Europe, usually teams whose CRM has drifted away from how they actually sell, or whose pipeline numbers nobody trusts. ' +
+          'The work runs from solution design and CRM implementations to HubSpot support retainers, fractional RevOps leadership and lead to cash process mapping. ' +
+          'RevHops is small on purpose: the people who scope an engagement are the people who do the work.' }
+];
+
+/* Third person, from the first-person bio on the old /about card (TEAM). */
+var MK_BIO = [
+  { id: 'mk-bio-short', label: 'Short',
+    text: 'James Ricks is the founder of RevHops, a revenue operations consultancy and HubSpot Platinum Solutions Partner in Phoenix, Arizona.' },
+  { id: 'mk-bio-full', label: 'Full',
+    text: 'James Ricks is the founder of RevHops. He spent 12 years running revenue systems from the inside before starting the company, ' +
+          'so he has been the one explaining the forecast to a board as well as the one building it. ' +
+          'He is HubSpot certified, based in Phoenix, and the person on a client’s first call and their last.' }
+];
+
+var MK_FACTS = [
+  { k: 'Name', v: 'RevHops. One word, capital R and H. The lowercase revhops is the logo, not the name.' },
+  { k: 'Founder', v: 'James Ricks' },
+  { k: 'Based in', v: 'Phoenix, Arizona' },
+  { k: 'Partner tiers', v: 'HubSpot Platinum Solutions Partner. Authorized Pipedrive Partner.' },
+  { k: 'Clients', v: 'B2B teams of roughly 10 to 500 people in the US and Europe' },
+  { k: 'Website', v: 'revhops.com', href: 'https://revhops.com' },
+  { k: 'Press and partnerships', v: 'team@revhops.com', href: 'mailto:team@revhops.com' }
+];
+
+/* `file` is the name the download arrives under, via the download
+   attribute, so a partner's folder does not fill up with revhops-logo.png
+   and revhops-logo (1).png. The served file keeps its own name. */
+var MK_LOGOS = [
+  { title: 'Primary lockup', src: 'assets/img/revhops-logo.png', file: 'revhops-logo-navy.png',
+    alt: 'RevHops logo, navy', size: '1250 x 313', kind: 'lockup',
+    use: 'Navy on white or a light background. Use this one wherever you can.' },
+  { title: 'Reversed lockup', src: 'assets/img/revhops-logo-white.png', file: 'revhops-logo-white.png',
+    alt: 'RevHops logo, white', size: '1250 x 313', kind: 'lockup', dark: true,
+    use: 'White, only for a background that has to be dark. Never on a gradient or a photograph.' },
+  { title: 'Icon', src: 'assets/img/revhops-icon.png', file: 'revhops-icon-navy.png',
+    alt: 'RevHops icon, navy', size: '1000 x 1000', kind: 'icon',
+    use: 'Avatars, favicons, and anywhere the lockup would be narrower than 120px.' },
+  { title: 'Reversed icon', src: 'assets/img/revhops-icon-white.png', file: 'revhops-icon-white.png',
+    alt: 'RevHops icon, white', size: '1000 x 1000', kind: 'icon', dark: true,
+    use: 'The icon for a dark background.' }
+];
+
+/* From the brand sheet's do and don't, in a partner's terms. */
+var MK_DO = [
+  'Use the navy lockup on white or a light background',
+  'Leave clear space on every side equal to the cap height of the wordmark',
+  'Switch to the icon wherever the lockup would be narrower than 120px',
+  'Link it to revhops.com wherever it appears online'
+];
+var MK_DONT = [
+  'Recolor, outline or redraw the rabbit',
+  'Stretch, rotate, or add shadows and effects',
+  'Put the lockup on a gradient or a busy photograph',
+  'Retype the wordmark in another font'
+];
+
+var MK_COLORS = [
+  { name: 'Navy',  hex: '#304157', role: 'Primary. Carries the brand.' },
+  { name: 'Deep',  hex: '#1C2635', role: 'The darkest surfaces.' },
+  { name: 'Slate', hex: '#6B7A93', role: 'Secondary text and labels.' },
+  { name: 'Mist',  hex: '#C6D3E0', role: 'Light surfaces.' },
+  { name: 'Warm',  hex: '#F2C39B', role: 'Accent only. Never a background.' },
+  { name: 'Paper', hex: '#FAFAF8', role: 'The page background.' }
+];
+
+var MK_FONTS = [
+  { name: 'Ubuntu', cls: 'mk-font-head', href: 'https://fonts.google.com/specimen/Ubuntu',
+    use: 'Headings and navigation. Bold, sentence case, never title case.' },
+  { name: 'Lato', cls: 'mk-font-text', href: 'https://fonts.google.com/specimen/Lato',
+    use: 'Body copy, and everything that is not a heading.' }
+];
+
+var MK_CREDS = [
+  { title: 'HubSpot Platinum Solutions Partner',
+    src: 'assets/img/hubspot-platinum-badge.webp', srcDark: 'assets/img/hubspot-platinum-badge-white.webp',
+    copy: 'Listed in HubSpot’s partner directory, where the tier and our client reviews can be checked.',
+    href: PARTNER_PROFILE, link: 'See the HubSpot listing' },
+  { title: 'Authorized Pipedrive Partner',
+    src: 'assets/img/pipedrive-partner-badge-navy.webp', srcDark: 'assets/img/pipedrive-partner-badge-white.webp',
+    copy: 'Certified by Pipedrive in sales and customer support.',
+    href: '/pipedrive', link: 'What we do with Pipedrive' }
+];
+
+var MK_WAYS = [
+  { n: '01', title: 'Co-hosted webinars',
+    copy: 'One problem both of our audiences have, worked through live and promoted to both lists. We would rather put a real portal or a real process on screen than a deck.' },
+  { n: '02', title: 'Newsletter features',
+    copy: 'A spot in our monthly newsletter for something our readers would actually use, and the same for us in yours. Written in the voice of the issue, not dropped in as an ad.' },
+  { n: '03', title: 'Co-written content and case studies',
+    copy: 'A guide, a teardown or a client story we worked on together, written once and published on both sites with both names on it.' },
+  { n: '04', title: 'Referral partnerships',
+    copy: 'When a client needs something we do not do, we send them to people we trust, and we ask the same in return. Terms are agreed in writing before the first introduction.' }
+];
+
+function mkEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function mkWords(s) { return s.trim().split(/\s+/).length; }
+function mkRgb(hex) {
+  var n = parseInt(hex.slice(1), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255].join(' ');
+}
+
+/* One block of copy and its copy button. The button copies the paragraph's
+   own text, so what is pasted is exactly what is on the page. */
+function mkBlurb(b, what) {
+  return '        <div class="mk-blurb reveal">\n' +
+'          <div class="mk-blurb-head">\n' +
+'            <h3 class="mk-blurb-label">' + b.label + ' <span class="mk-blurb-count">' + mkWords(b.text) + ' words</span></h3>\n' +
+'            <button class="mk-copy" type="button" data-copy-target="#' + b.id + '">' +
+'<span data-copy-label>Copy</span><span class="sr-only"> the ' + b.label.toLowerCase() + ' ' + what + '</span></button>\n' +
+'          </div>\n' +
+'          <p class="mk-blurb-text" id="' + b.id + '">' + mkEsc(b.text) + '</p>\n' +
+'        </div>';
+}
+
+function mkFacts() {
+  return '      <dl class="mk-facts reveal reveal-right">\n' +
+    MK_FACTS.map(function (f) {
+      var v = f.href ? '<a href="' + f.href + '">' + mkEsc(f.v) + '</a>' : mkEsc(f.v);
+      return '        <div><dt>' + f.k + '</dt><dd>' + v + '</dd></div>';
+    }).join('\n') + '\n      </dl>\n';
+}
+
+function mkDownload(href, label, file) {
+  return '<a class="text-link mk-dl" href="' + href + '" download' + (file ? '="' + file + '"' : '') + '>' +
+         label + ' <span class="arrow" aria-hidden="true">&darr;</span></a>';
+}
+
+function mkLogo(l) {
+  return '      <div class="mk-logo reveal">\n' +
+'        <div class="mk-logo-plate is-' + l.kind + (l.dark ? ' is-dark' : '') + '">\n' +
+'          <img src="' + l.src + '" alt="' + l.alt + '" loading="lazy">\n' +
+'        </div>\n' +
+'        <div class="mk-logo-body">\n' +
+'          <h3 class="mk-logo-title">' + l.title + '</h3>\n' +
+'          <p class="mk-logo-use">' + l.use + '</p>\n' +
+'          <div class="mk-logo-foot">\n' +
+'            <span class="mk-meta">PNG, ' + l.size + ', transparent</span>\n' +
+'            ' + mkDownload(l.src, 'Download', l.file) + '\n' +
+'          </div>\n' +
+'        </div>\n' +
+'      </div>';
+}
+
+function mkRules(title, list) {
+  return '      <div class="pcard reveal">\n' +
+'        <h3 class="pcard-title">' + title + '</h3>\n' +
+'        ' + ticks(list) + '\n' +
+'      </div>';
+}
+
+/* The hex is the button: it is the thing people come to this row to take. */
+function mkSwatch(c) {
+  return '      <div class="mk-swatch reveal">\n' +
+'        <span class="mk-swatch-chip" style="background:' + c.hex + '" aria-hidden="true"></span>\n' +
+'        <h3 class="mk-swatch-name">' + c.name + '</h3>\n' +
+'        <p class="mk-swatch-role">' + c.role + '</p>\n' +
+'        <button class="mk-copy mk-hex" type="button" data-copy-text="' + c.hex + '">' +
+'<span data-copy-label>' + c.hex + '</span><span class="sr-only">, copy the ' + c.name + ' hex code</span></button>\n' +
+'        <span class="mk-meta">RGB ' + mkRgb(c.hex) + '</span>\n' +
+'      </div>';
+}
+
+function mkFont(f) {
+  return '      <div class="mk-font reveal">\n' +
+'        <span class="mk-font-sample ' + f.cls + '" aria-hidden="true">Aa</span>\n' +
+'        <div class="mk-font-body">\n' +
+'          <h3 class="mk-font-name ' + f.cls + '">' + f.name + '</h3>\n' +
+'          <p class="mk-font-use">' + f.use + '</p>\n' +
+'          <a class="text-link" href="' + f.href + '" target="_blank" rel="noopener">Get it from Google Fonts ' +
+'<span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
+'        </div>\n' +
+'      </div>';
+}
+
+/* Both files in the markup and CSS shows one, the same way /pipedrive's
+   header mark works: picking in JS would paint the wrong one first. */
+function mkCred(c) {
+  var ext = /^https?:/.test(c.href);
+  return '      <div class="mk-cred reveal">\n' +
+'        <div class="mk-cred-mark">\n' +
+'          <img class="mark-light" src="' + c.src + '" alt="' + c.title + '" loading="lazy">\n' +
+'          <img class="mark-dark" src="' + c.srcDark + '" alt="" aria-hidden="true" loading="lazy">\n' +
+'        </div>\n' +
+'        <div class="mk-cred-body">\n' +
+'          <h3 class="mk-cred-title">' + c.title + '</h3>\n' +
+'          <p class="mk-cred-copy">' + c.copy + '</p>\n' +
+'          <a class="text-link" href="' + c.href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+            c.link + ' <span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
+'        </div>\n' +
+'      </div>';
+}
+
+var MK_ZIP = 'assets/media-kit/revhops-media-kit.zip';
+var MK_HEADSHOT = 'assets/media-kit/james-ricks-headshot.jpg';
+
+var mediaKit = {
+  file: 'media-kit.html',
+  depth: 0,
+  navCurrent: '',
+  title: 'RevHops media kit',
+  description: 'The RevHops media kit: how to describe us, the founder bio and headshot, logos, brand colors and type, partner credentials and the ways we work with other companies.',
+  heroClass: 'page-hero-nomedia',
+  h1: 'Media kit',
+  lede: 'How to describe RevHops, who runs it, our logos and colors, and the ways we work with other companies. Take what you need.',
+  headButtons: '          ' + mkDownload(MK_ZIP, 'Download everything as a ZIP'),
+  meta: [['Press and partners', '<a href="mailto:team@revhops.com">team@revhops.com</a>'],
+         ['Based in', 'Phoenix, Arizona']],
+  scripts: ['assets/js/media-kit.js'],
+  body:
+    /* One live region for every copy button on the page, so a screen reader
+       hears "Copied" without each button carrying its own. */
+'\n<p class="sr-only" aria-live="polite" data-copy-status></p>\n' +
+
+    section(
+      secHead('How to describe us', 'Three lengths, written to be pasted as they are.') +
+'    <div class="mk-split mk-body">\n' +
+'      <div class="mk-blurbs">\n' +
+      MK_ABOUT.map(function (b) { return mkBlurb(b, 'description'); }).join('\n') + '\n' +
+'      </div>\n' +
+      mkFacts() +
+'    </div>\n') +
+
+    /* The /about card, which is still built but not written, reused for its
+       photo and its LinkedIn link. The bio moves out of the card into the
+       copy column, where it can be copied. */
+    section(
+      secHead('Our founder') +
+'    <div class="team-split mk-body">\n' +
+'      <div class="team-grid">\n' +
+'        <div class="team-card reveal">\n' +
+'          <img class="team-photo" src="' + TEAM[0].photo + '" alt="James Ricks, founder of RevHops" loading="lazy">\n' +
+'          <h3 class="team-name">James Ricks</h3>\n' +
+'          <p class="team-role">Founder</p>\n' +
+'          <div class="mk-card-links">\n' +
+'            ' + mkDownload(MK_HEADSHOT, 'Headshot, JPG') + '\n' +
+'            <a class="team-social" href="' + TEAM[0].linkedin + '" target="_blank" rel="noopener"\n' +
+'               aria-label="James Ricks on LinkedIn">\n' +
+LI_ICON +
+'              LinkedIn\n' +
+'            </a>\n' +
+'          </div>\n' +
+'        </div>\n' +
+'      </div>\n' +
+'      <div class="mk-blurbs">\n' +
+      MK_BIO.map(function (b) { return mkBlurb(b, 'bio'); }).join('\n') + '\n' +
+'      </div>\n' +
+'    </div>\n') +
+
+    section(
+      secHead('Logos', 'Navy on a light background wherever you can.') +
+'    <div class="mk-logos mk-body">\n' +
+      MK_LOGOS.map(mkLogo).join('\n') + '\n' +
+'    </div>\n' +
+'    <div class="pcards pcards-2 mk-rules">\n' +
+      mkRules('Do', MK_DO) + '\n' +
+      mkRules('Don&rsquo;t', MK_DONT) + '\n' +
+'    </div>\n') +
+
+    section(
+      secHead('Colors and type') +
+'    <div class="mk-swatches mk-body">\n' +
+      MK_COLORS.map(mkSwatch).join('\n') + '\n' +
+'    </div>\n' +
+'    <div class="mk-fonts">\n' +
+      MK_FONTS.map(mkFont).join('\n') + '\n' +
+'    </div>\n') +
+
+    section(
+      secHead('Partner credentials') +
+'    <div class="mk-creds mk-body">\n' +
+      MK_CREDS.map(mkCred).join('\n') + '\n' +
+'    </div>\n' +
+'    <p class="mk-note reveal">The badges are HubSpot&rsquo;s and Pipedrive&rsquo;s artwork, so they are not in the download. Name the tier in words, or link to the listing.</p>\n') +
+
+    /* The page's one highlight, on the ask. .to-white because the close
+       bleeds up over whatever section is last. The button is boxed because
+       it is a request, which is what boxed buttons on this site are for. */
+    section(
+      secHead('Ways to <span class="hl">work together</span>',
+              'If your customers run on HubSpot or Pipedrive, or should, there is probably something we can do together.') +
+'    <div class="mk-body">\n' +
+      pcards(MK_WAYS, 'mk-ways') +
+'    </div>\n' +
+'    <div class="mk-ask reveal">\n' +
+'      <p>Tell us what you have in mind and any dates you are working to.</p>\n' +
+'      <a class="btn btn-primary" href="mailto:team@revhops.com?subject=Partnership%20with%20RevHops">Email us about a partnership</a>\n' +
+'    </div>\n', 'section to-white')
+};
+
+/* The text file inside the ZIP. Built from the same arrays as the page, so
+   the two cannot say different things. */
+function mkText() {
+  var L = ['RevHops media kit', 'https://revhops.com/media-kit', ''];
+  L.push('ABOUT REVHOPS', '');
+  MK_ABOUT.forEach(function (b) { L.push(b.label + ' (' + mkWords(b.text) + ' words)', b.text, ''); });
+  L.push('FACTS', '');
+  MK_FACTS.forEach(function (f) { L.push(f.k + ': ' + f.v); });
+  L.push('', 'JAMES RICKS, FOUNDER', '');
+  MK_BIO.forEach(function (b) { L.push(b.label + ' (' + mkWords(b.text) + ' words)', b.text, ''); });
+  L.push('LOGOS', '');
+  MK_LOGOS.forEach(function (l) { L.push(l.file + ': ' + l.use); });
+  L.push('');
+  MK_DO.forEach(function (d) { L.push('Do: ' + d); });
+  MK_DONT.forEach(function (d) { L.push('Don’t: ' + d); });
+  L.push('', 'COLORS', '');
+  MK_COLORS.forEach(function (c) { L.push(c.name + '  ' + c.hex + '  RGB ' + mkRgb(c.hex) + '  ' + c.role); });
+  L.push('', 'TYPE', '');
+  MK_FONTS.forEach(function (f) { L.push(f.name + ': ' + f.use + ' ' + f.href); });
+  L.push('', 'PARTNER CREDENTIALS', '');
+  L.push('HubSpot Platinum Solutions Partner: ' + PARTNER_PROFILE);
+  L.push('Authorized Pipedrive Partner: https://revhops.com/pipedrive');
+  L.push('', 'Partnerships and press: team@revhops.com', '');
+  return L.join('\n');
+}
+
+/* Writes MK_ZIP. Deterministic on purpose: every file gets one fixed
+   timestamp, zip runs under UTC (a zip stores local time, so the same build
+   on James' Mac and in a UTC sandbox would otherwise differ), -X drops the
+   owner and extended-time fields, and the order is fixed. So an unchanged
+   kit produces identical bytes and is not rewritten. Needs the zip command,
+   which macOS ships with; if it is missing the build says so and goes on. */
+function buildMediaKitZip() {
+  var os = require('os');
+  var cp = require('child_process');
+  var out = path.join(ROOT, MK_ZIP);
+  var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'revhops-mk-'));
+  var when = new Date('2026-01-01T12:00:00Z');
+  var files = MK_LOGOS.map(function (l) { return [l.src, l.file]; })
+    .concat([[MK_HEADSHOT, 'james-ricks-headshot.jpg']]);
+  var names = [];
+  try {
+    files.forEach(function (f) {
+      fs.copyFileSync(path.join(ROOT, f[0]), path.join(dir, f[1]));
+      names.push(f[1]);
+    });
+    fs.writeFileSync(path.join(dir, 'revhops-media-kit.txt'), mkText(), 'utf8');
+    names.push('revhops-media-kit.txt');
+    names.forEach(function (n) { fs.utimesSync(path.join(dir, n), when, when); });
+    cp.execFileSync('zip', ['-X', '-q', '-9', 'kit.zip'].concat(names),
+      { cwd: dir, env: Object.assign({}, process.env, { TZ: 'UTC' }) });
+    var next = fs.readFileSync(path.join(dir, 'kit.zip'));
+    var prev = fs.existsSync(out) ? fs.readFileSync(out) : null;
+    if (!prev || !prev.equals(next)) {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, next);
+      console.log('  wrote  ' + MK_ZIP);
+    }
+  } catch (e) {
+    console.warn('  MEDIA KIT ZIP NOT REBUILT: ' + String(e.message).split('\n')[0]);
+  } finally {
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* tmp, harmless */ }
+  }
+}
+
 /* OFF THE SITE, 17 September. `about` is still built above and is still
    edited like any other page, but it is NOT in PAGES, so about.html is not
    written and nothing serves /about. The file was deleted from the repo the
@@ -4785,7 +5190,7 @@ var PAGES = [servicesIndex]
   .concat(CASES.map(casePage))
   .concat([resourcesIndex])
   .concat(GATED.map(resourcePage))
-  .concat([pricing, hubspot, pipedrive, contact, audit, newsletter, terms, privacy, callPage, clientCallPage, puzzle, hop])
+  .concat([pricing, hubspot, pipedrive, contact, audit, newsletter, terms, privacy, mediaKit, callPage, clientCallPage, puzzle, hop])
   .concat(HUB_PAGES.map(hubPage));
 
 var written = 0;
@@ -4807,6 +5212,8 @@ if (after !== before) {
   fs.writeFileSync(home, after, 'utf8');
   console.log('  stamped index.html');
 }
+
+buildMediaKitZip();
 
 console.log('\n' + written + ' pages written at stamp ' + STAMP + '. index.html is hand-maintained.');
 }
