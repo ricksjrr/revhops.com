@@ -36,13 +36,17 @@
   }
   var here = normalisePath(location.pathname);
   Array.prototype.forEach.call(document.querySelectorAll('[data-nav-links] a'), function (a) {
-    var target;
+    var url;
     try {
-      target = normalisePath(new URL(a.getAttribute('href'), location.href).pathname);
+      url = new URL(a.getAttribute('href'), location.href);
     } catch (err) {
       return; /* older browsers without URL: skip the highlight, nothing breaks */
     }
-    if (target === here) a.setAttribute('aria-current', 'page');
+    /* A link to another site is never the page you're on. The client portal
+       in the phone menu is portal.revhops.com/, whose path is the same as
+       the homepage's, and it lit up as current there. */
+    if (url.origin !== location.origin) return;
+    if (normalisePath(url.pathname) === here) a.setAttribute('aria-current', 'page');
   });
 
   /* ---- elements driven by the scroll loop ---- */

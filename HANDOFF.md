@@ -27,6 +27,37 @@ commit, 72 files tracked, `tools/node_modules` and `.DS_Store` ignored. So:
 
 ---
 
+## 21 November: the client portal link
+
+**portal.revhops.com is revhopsOS**, the separate app where clients sign in
+(its own repo, `ricksjrr/revhops-os`). The site links to it in three places,
+all labelled "Client portal", all in `tools/build-pages.js` **and** in
+`index.html`'s hand-maintained copies:
+
+- **An outline button in `.nav-cta`**, before the call button. It is the one
+  boxed button in the bar that doesn't book anything, asked for by James.
+  At rest it is plain `.btn-outline`; on the floating bar it goes light,
+  with literals, because the bar is navy in both themes.
+- **The last item in the phone menu**, `.nav-portal-link` inside
+  `.nav-links`. Below 1100px the buttons hide, so this is the only way in on
+  a phone. Hidden on desktop.
+- **The last link in the footer's Company column.**
+
+**Two buttons didn't fit the floating bar.** It holds at 1060px until the
+screen passes about 1460px, and the row ran 73px past its end. Between 1101
+and 1460px the floating bar's links drop to 6px side padding and the
+buttons to 16px; the resting bar does the same between 1101 and 1200px.
+Above those widths nothing changed. Measured in headless Chromium at six
+widths in both themes, no overflow anywhere.
+
+**`site.js` now skips links to other sites** when it sets `aria-current`.
+It compared paths only, and the portal's path is `/`, so on the homepage it
+lit up as the current page.
+
+`tools/smoke.js` checks all three links, that the button sits before the
+call button, and that the menu copy is hidden on desktop. The nav order
+check ignores `.nav-portal-link`.
+
 ## 21 November: /media-kit
 
 **`/media-kit` is new**, `media-kit.html`, built from `mediaKit` in

@@ -141,10 +141,30 @@ console.log('\n— page —');
     ? ok('value cards carry the three labels') : bad('the One / Two / Three labels are back');
   // /about came out of the nav and the footer on 17 September; the page stays
   // the order James set on 17 September
-  [...d.querySelectorAll('.nav-links a')].map(a => a.textContent.trim()).join(' > ') ===
-    'Services > Case studies > Pricing > HubSpot > Resources > Contact'
-    ? ok('nav in the order asked for') : bad('nav order drifted: ' +
-      [...d.querySelectorAll('.nav-links a')].map(a => a.textContent.trim()).join(' > '));
+  // .nav-portal-link is the client portal riding in the phone menu, not a
+  // page of this site, so it sits outside the order James set
+  const navOrder = [...d.querySelectorAll('.nav-links a:not(.nav-portal-link)')]
+    .map(a => a.textContent.trim()).join(' > ');
+  navOrder === 'Services > Case studies > Pricing > HubSpot > Resources > Contact'
+    ? ok('nav in the order asked for') : bad('nav order drifted: ' + navOrder);
+  // CLIENT PORTAL, 21 November: an outline button beside the call button on
+  // desktop, the last item in the menu below the collapse, and the last link
+  // in the footer's Company column. All three go to portal.revhops.com.
+  const PORTAL = 'https://portal.revhops.com';
+  const portalBtn = d.querySelector('.nav-cta a.btn-outline');
+  portalBtn && portalBtn.getAttribute('href') === PORTAL && portalBtn.textContent.trim() === 'Client portal'
+    ? ok('the nav carries a Client portal outline button') : bad('the Client portal button is missing or wrong');
+  portalBtn && portalBtn.nextElementSibling && portalBtn.nextElementSibling.classList.contains('btn-primary')
+    ? ok('and it sits before the call button, which stays the ask') : bad('the portal button moved');
+  const portalMenu = d.querySelector('.nav-links a.nav-portal-link');
+  portalMenu && portalMenu.getAttribute('href') === PORTAL
+    ? ok('the phone menu carries it too') : bad('no Client portal in the phone menu');
+  /display: none/.test(rule('.nav-links .nav-portal-link'))
+    ? ok('and the menu copy is hidden on desktop') : bad('the menu copy of the portal shows on desktop');
+  const company = [...d.querySelectorAll('.footer h4')].find(h => h.textContent.trim() === 'Company');
+  const companyLinks = company ? [...company.parentElement.querySelectorAll('li a')] : [];
+  companyLinks.length && companyLinks[companyLinks.length - 1].getAttribute('href') === PORTAL
+    ? ok('Client portal closes the footer\'s Company column') : bad('Client portal is not last in Company');
   [...d.querySelectorAll('.nav-links a')].some(a => /about/.test(a.getAttribute('href')))
     ? bad('About is back in the nav') : ok('no About in the nav');
   [...d.querySelectorAll('.footer a')].some(a => /about/.test(a.getAttribute('href')))

@@ -59,6 +59,13 @@ var STAMP = (function () {
 /* depth 0 = a file at the root, depth 1 = a file one folder down */
 function up(depth) { return depth === 0 ? '' : '../'.repeat(depth); }
 
+/* CLIENT PORTAL, added 21 November. portal.revhops.com is revhopsOS, a
+   separate app where clients sign in. It is not in NAV_ITEMS: on desktop it
+   is an outline button in .nav-cta beside the call button, and below the
+   collapse it rides at the end of the menu as .nav-portal-link. It is also
+   the last link in the footer's Company column. The outline button is the
+   one boxed button in the bar that doesn't book anything, asked for by
+   James. index.html carries its own copies of all three. */
 var NAV_ITEMS = [
   ['/services',     'Services'],
   ['/case-studies', 'Case studies'],
@@ -148,6 +155,7 @@ function nav(p) {
 '    </a>\n' +
 '    <nav class="nav-links" data-nav-links aria-label="Primary">\n' +
 links + '\n' +
+'      <a class="nav-portal-link" href="https://portal.revhops.com">Client portal</a>\n' +
 '    </nav>\n' +
 '    <div class="nav-cta">\n' +
 '      <button class="theme-toggle" data-theme-toggle type="button"\n' +
@@ -160,6 +168,7 @@ links + '\n' +
 '          <path d="M20.1 14.6A8.4 8.4 0 0 1 9.4 3.9a8.4 8.4 0 1 0 10.7 10.7z"/>\n' +
 '        </svg>\n' +
 '      </button>\n' +
+'      <a class="btn btn-outline" href="https://portal.revhops.com">Client portal</a>\n' +
 '      <a class="btn btn-primary" href="/call">Schedule a discovery call</a>\n' +
 '      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Menu"><span></span></button>\n' +
 '    </div>\n' +
@@ -305,6 +314,7 @@ function footer(p) {
 '            <li><a href="/pricing">Pricing</a></li>\n' +
 '            <li><a href="/contact">Contact</a></li>\n' +
 '            <li><a href="/call">Schedule a call</a></li>\n' +
+'            <li><a href="https://portal.revhops.com">Client portal</a></li>\n' +
 '          </ul>\n' +
 '        </div>\n' +
 '        <!-- RESOURCES, added 11 September. Four destinations that already\n' +

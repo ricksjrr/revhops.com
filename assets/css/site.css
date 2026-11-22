@@ -509,6 +509,16 @@ main > section > .shell {
 .nav-cta .btn { padding-block: 9px; padding-inline: 22px; }
 .nav.is-floating .nav-cta .btn-primary { background: var(--paper); color: var(--navy); }
 .nav.is-floating .nav-cta .btn-primary:hover { background: var(--warm); color: #304157; }
+/* CLIENT PORTAL, added 21 November: an outline button beside the call
+   button, so the call stays the ask. At rest it is .btn-outline as anywhere
+   else (navy on light, white on dark). On the floating bar it goes light,
+   with literals, because the bar is navy in both themes and --paper is navy
+   in dark. Hover lands on warm like every other button. */
+.nav.is-floating .nav-cta .btn-outline { color: #FAFAF8; border-color: rgba(250, 250, 248, .7); }
+.nav.is-floating .nav-cta .btn-outline:hover { background: var(--warm); border-color: var(--warm); color: #304157; }
+/* The same link inside the menu, for when the buttons are hidden below the
+   collapse. Not shown on desktop, where the button does the job. */
+.nav-links .nav-portal-link { display: none; }
 
 /* ---------- light / dark toggle ----------
    Sits to the left of the call button, which puts it in the same group as
@@ -607,12 +617,29 @@ main > section > .shell {
   .nav-links a { padding: 13px 14px; font-size: 1.02rem; }
   .nav-toggle { display: flex; }
   .nav-cta .btn { display: none; }
+  .nav-links .nav-portal-link { display: block; }
   /* nav-links goes absolute above, so nothing is left to push the toggle
      over — send it to the right edge itself */
   .nav-cta { margin-left: auto; }
   .nav.is-floating .nav-inner { max-width: var(--nav-float-w-sm); padding-inline: 16px; height: 66px; }
   .nav.is-floating .nav-links { margin-inline: 0; }
   .brand img { height: 28px; }
+}
+
+/* Room for the client portal button, 21 November. The floating bar holds at
+   1060px wide until the screen passes about 1460px, and with two buttons in
+   it the row ran 73px past its end, taking the call button off the bar. The
+   resting bar did the same below about 1180px. In those ranges the links
+   and buttons tighten up instead; above them nothing changes. */
+@media (min-width: 1101px) and (max-width: 1460px) {
+  .nav.is-floating .nav-links a { padding-inline: 6px; }
+  .nav.is-floating .nav-cta { gap: 8px; }
+  .nav.is-floating .nav-cta .btn { padding-inline: 16px; }
+}
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .nav-links a { padding-inline: 6px; }
+  .nav-cta { gap: 8px; }
+  .nav-cta .btn { padding-inline: 16px; }
 }
 
 /* ---------- footer ---------- */
