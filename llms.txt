@@ -50,6 +50,9 @@ between roughly 10 and 500 employees in the US and Europe.
   quality, programmable automation and the reporting layer
 - [HubSpot Content Hub](https://revhops.com/hubspot/content-hub) — CMS, blog,
   remix and AEO, and when a separate stack is cheaper
+- [For HubSpot reps](https://revhops.com/hubspot-reps) — for HubSpot account
+  reps with a customer who needs a RevOps expert: strategy, process design and
+  the system to match, with pricing and a booking link
 - [Pipedrive](https://revhops.com/pipedrive) — Authorized Pipedrive partner:
   what the product does, which plan to buy, and the five ways in
 - [Pricing](https://revhops.com/pricing) — published starting prices

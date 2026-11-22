@@ -218,7 +218,12 @@ function pageHero(p) {
      that is a claim somebody might want to check. */
   var img = m
     ? '<img' + (m.srcDark ? ' class="mark-light"' : '') + ' src="' + a + m.src + '" alt="' + m.alt + '"' +
-      (m.alt ? '' : ' aria-hidden="true"') + '>' +
+      (m.alt ? '' : ' aria-hidden="true"') +
+      /* `pos` is the photograph's object-position, for a picture whose
+         subject is not in the middle of the frame. The column is wide on
+         a laptop and 16:9 on a phone, so a centred crop can take the top
+         of a head off at one width and not the other. /hubspot-reps. */
+      (m.pos ? ' style="object-position:' + m.pos + '"' : '') + '>' +
       /* `srcDark` is a second file for the dark theme, for a mark with no
          colour of its own. Both are in the markup and CSS shows one, the
          same way the nav lockups and the theme toggle's icons work: picking
@@ -600,7 +605,9 @@ var SERVICES = [
       ['Teams about to spend real money on an implementation, and teams who have already spent it once and would rather not repeat the experience.',
        'It works best when sales, marketing and finance can all put someone in the room.']
     ],
-    caseIdx: 0
+    /* The client whose story sits above the scheduler. Has to be a case
+       tagged with this service in CASES; the build fails if it is not. */
+    caseStudy: 'Ixly'
   },
   {
     slug: 'crm-implementations',
@@ -647,7 +654,9 @@ var SERVICES = [
       ['Teams standing up a CRM for the first time, and teams moving onto HubSpot with a decade of history that has to come with them.',
        'It works best where somebody internal is going to own the portal afterwards. If nobody is, a retainer is the more honest answer.']
     ],
-    caseIdx: 1
+    /* The client whose story sits above the scheduler. Has to be a case
+       tagged with this service in CASES; the build fails if it is not. */
+    caseStudy: 'Ike-Commercial-Real-Estate'
   },
   {
     slug: 'hubspot-support-retainers',
@@ -693,7 +702,10 @@ var SERVICES = [
       ['Teams already live on HubSpot who need an admin but not a full-time one, and teams who have just finished an implementation and want the momentum to continue.',
        'Rolling monthly, thirty days notice both ways. Nobody has ever done better work because the client was stuck with them.']
     ],
-    caseIdx: 2
+    /* The client whose story sits above the scheduler. Has to be a case
+       tagged with this service in CASES; the build fails if it is not. */
+    caseStudy: 'Core-Income-Advisors',
+    caseTag: 'HubSpot support in action'
   },
   {
     slug: 'revops-consulting',
@@ -739,7 +751,9 @@ var SERVICES = [
       ['New or growing RevOps leaders who want someone to think it through with, and executive teams who need the go-to-market function to agree on what it is counting.',
        'It is the wrong call if what you need is hands on keyboard. That is a build, and it is priced as one.']
     ],
-    caseIdx: 3
+    /* The client whose story sits above the scheduler. Has to be a case
+       tagged with this service in CASES; the build fails if it is not. */
+    caseStudy: 'Ignite-Group'
   },
   {
     slug: 'lead-to-cash-process-mapping',
@@ -785,7 +799,10 @@ var SERVICES = [
       ['Teams who know something is slow but cannot say where, and teams about to buy software to fix a process they have never actually drawn.',
        'Often the first step before a design engagement, but it stands on its own and obliges you to nothing.']
     ],
-    caseIdx: 4
+    /* The client whose story sits above the scheduler. Has to be a case
+       tagged with this service in CASES; the build fails if it is not. */
+    caseStudy: 'The-Davani-Group',
+    caseTag: 'Lead to cash mapping in action'
   }
 ];
 
@@ -882,6 +899,10 @@ var STAGES = [
    assets/js/maturity-slider.js carries the same five by hand and links to
    these slugs, so a name changed here has to change there too.
 
+   `svc[0]` IS THE CASE'S HEADLINE SERVICE, as of 22 November. The homepage
+   card names that one and only that one, so order the list with the service
+   the story is mostly about first. Nothing else cares about the order.
+
    `figs` no longer reaches a card. The cards carried two figures until 15
    September and now carry the services the case is tagged with: a card is
    the door, and the numbers belong on the page behind it. The pairs stay
@@ -889,7 +910,7 @@ var STAGES = [
 var CASES = [
   { slug: 'Ike-Commercial-Real-Estate', name: 'Ike Commercial Real Estate',
     figs: [['3,500', 'Records migrated'], ['6 wks', 'Assessment to live']],
-    svc: ['solution-design', 'crm-implementations'],
+    svc: ['crm-implementations', 'solution-design'],
     location: 'Scottsdale, AZ',
     crm: ['hubspot', 'gohighlevel'], industry: 'professional-services', stage: 'startup',
     img: 'assets/img/case-studies/ike-commercial-real-estate.webp',
@@ -937,7 +958,7 @@ var CASES = [
 
   { slug: 'The-Davani-Group', name: 'The Davani Group',
     figs: [['32%', 'Shorter sales cycle'], ['00h', '[measure]']],
-    svc: ['crm-implementations', 'lead-to-cash-process-mapping'],
+    svc: ['lead-to-cash-process-mapping', 'crm-implementations'],
     location: 'Seattle, WA',
     crm: 'hubspot', industry: 'professional-services', stage: 'scaleup',
     img: 'assets/img/case-studies/the-davani-group.webp',
@@ -1349,17 +1370,18 @@ function caseCard(c, depth, cls) {
     (c.crm      ? '\n           data-crm="' + crmList(c).join(' ') + '"'         : '') +
     (c.industry ? '\n           data-industry="' + industryList(c).join(' ') + '"'  : '') +
     (c.stage    ? '\n           data-stage="' + c.stage + '"'                    : '');
+  /* THE CLIENT'S NAME AND NOTHING ELSE, since 22 November, on both pages
+     that use this card (/services and /case-studies). The services under the
+     name came off at James' ask: one card carried one, the next carried
+     three, and the row read as uneven. The data-services attribute above
+     stays, because the filters read it. The homepage rail is hand-written in
+     index.html and keeps ONE service per card, svc[0]. */
   return '<a class="case-card' + (cls ? ' ' + cls : '') + '" href="' + '/case-studies/' + c.slug + '"' + svc + '>\n' +
     '          <img src="' + up(depth) + (c.img || 'assets/img/case-study-placeholder.svg') +
       '" alt="" aria-hidden="true" loading="lazy">\n' +
     '          <div class="case-body">\n' +
     '            <div class="case-text">\n' +
     '              <h3 class="case-title">' + c.name + '</h3>\n' +
-    '              <span class="case-svc">\n' +
-    c.svc.slice(0, 2).map(function (slug) {
-      return '                <span>' + serviceName(slug) + '</span>';
-    }).join('\n') + '\n' +
-    '              </span>\n' +
     '            </div>\n' +
     '            <span class="case-go" aria-hidden="true">&rarr;</span>\n' +
     '          </div>\n' +
@@ -1469,6 +1491,10 @@ var QUAD_TITLES = ['What it is', 'Problems it solves', 'Our process', 'Who it is
    lives here rather than five times over in SERVICES. */
 var BOOKING_DEFAULT = 'https://meetings.hubspot.com/revhops/discovery-call?embed=true';
 var BOOKING_CLIENT = 'https://meetings.hubspot.com/revhops/client-call?embed=true';
+/* The same scheduler as a page of its own rather than an embed, for a link
+   that leaves the site: /hubspot-reps hands it to people who will forward
+   it, and a bare calendar is easier to pass on than our page around one. */
+var BOOKING_PAGE = BOOKING_DEFAULT.replace(/\?embed=true$/, '');
 
 function meetingEmbed(src) {
   return '      <!-- Start of Meetings Embed Script -->\n' +
@@ -1506,6 +1532,20 @@ function servicePage(s) {
       return { title: d.title, copy: d.copy, art: d.art, media: true };
     }), 'pcards-3') +
 '    </div>\n', 'section-tight');
+
+  /* ONE CLIENT WHO BOUGHT THIS SERVICE, added 22 November, between what
+     you get and the scheduler: the last thing read before the calendar is
+     somebody it worked for. The hub pages' featured-case block, so it is
+     the same object on all five pages and on the six hub pages. The label
+     names the service ("Solution design in action") and the heading names
+     the client, which says whose work it was without saying "case study for
+     a client who used this service". `caseTag` overrides the label where
+     the service name reads badly with "in action" after it. */
+  var used = CASES.filter(function (c) { return c.slug === s.caseStudy; })[0];
+  if (!used || used.svc.indexOf(s.slug) === -1) {
+    throw new Error(s.slug + ': caseStudy "' + s.caseStudy + '" is not a case tagged with this service');
+  }
+  body += section(hubCase(s.caseStudy, s.caseTag || s.name + ' in action'), 'section svc-case-section');
 
   /* the service's own scheduler */
   body += '\n<section class="section-tight svc-book">\n' +
@@ -2124,35 +2164,11 @@ var RETAINERS = [
     note: 'Adds one full day on site every quarter, at our expense.' }
 ];
 
-var pricing = {
-  file: 'pricing.html',
-  depth: 0,
-  navCurrent: '/pricing',
-  title: 'Pricing — RevHops',
-  description: 'What RevOps work with RevHops costs. Fixed prices for solution design and process mapping, project pricing for CRM implementations, and one monthly retainer priced by commitment.',
-  h1: 'Pricing',
-  lede: 'Published, so you can work out whether we are in your range before you book anything.',
-
-  /* the /services header: title, subheading, no artwork column */
-  heroClass: 'page-hero-nomedia',
-  headButtons: '          <a class="text-link" href="/call">Schedule a call <span class="arrow">&rarr;</span></a>',
-
-  /* sets the page rhythm and the shorter --start-bleed above the close */
-  mainClass: 'pricing-index',
-
-  body:
-
-    /* TWO COLUMNS, one section. One-time projects on the left, the monthly
-       retainer on the right, 50/50 on desktop with the cards stacked in each
-       column. The fork that used to sit above them came out on 17 September:
-       with both halves side by side on one screen there is nothing to jump
-       to. So did the "In every retainer" ticks. The column ids stay, so an
-       old /pricing#retainers link still lands. .to-white because the close
-       bleeds up over whatever section is last. */
-'\n<!-- ===================== PROJECTS | RETAINER ===================== -->\n' +
-'<section class="section to-white pr-split-section">\n' +
-'  <div class="shell">\n' +
-'    <div class="pr-split">\n' +
+/* The two price columns, shared since 22 November by /pricing and
+   /hubspot-reps so a price is still one edit. Everything inside is what
+   /pricing always carried; see the notes there. */
+function priceSplit() {
+  return '    <div class="pr-split">\n' +
 
     /* PROJECTS. Three cells off SERVICES, each linking to its own page. The
        figure is price[0] and the line under it is price[1], so a cell says
@@ -2198,7 +2214,38 @@ var pricing = {
 '    </div>\n' +
 '    </div>\n' +
 '\n' +
-'    </div>\n' +
+'    </div>\n';
+}
+
+var pricing = {
+  file: 'pricing.html',
+  depth: 0,
+  navCurrent: '/pricing',
+  title: 'Pricing — RevHops',
+  description: 'What RevOps work with RevHops costs. Fixed prices for solution design and process mapping, project pricing for CRM implementations, and one monthly retainer priced by commitment.',
+  h1: 'Pricing',
+  lede: 'Published, so you can work out whether we are in your range before you book anything.',
+
+  /* the /services header: title, subheading, no artwork column */
+  heroClass: 'page-hero-nomedia',
+  headButtons: '          <a class="text-link" href="/call">Schedule a call <span class="arrow">&rarr;</span></a>',
+
+  /* sets the page rhythm and the shorter --start-bleed above the close */
+  mainClass: 'pricing-index',
+
+  body:
+
+    /* TWO COLUMNS, one section. One-time projects on the left, the monthly
+       retainer on the right, 50/50 on desktop with the cards stacked in each
+       column. The fork that used to sit above them came out on 17 September:
+       with both halves side by side on one screen there is nothing to jump
+       to. So did the "In every retainer" ticks. The column ids stay, so an
+       old /pricing#retainers link still lands. .to-white because the close
+       bleeds up over whatever section is last. */
+'\n<!-- ===================== PROJECTS | RETAINER ===================== -->\n' +
+'<section class="section to-white pr-split-section">\n' +
+'  <div class="shell">\n' +
+    priceSplit() +
 '  </div>\n' +
 '</section>\n'
 };
@@ -2296,6 +2343,47 @@ var WAYS = [
    it, and three copies of a URL is three chances for one of them to rot. */
 var PARTNER_PROFILE = 'https://ecosystem.hubspot.com/marketplace/solutions/revhops';
 
+/* The partner profile block: Amy's review beside the directory screenshot,
+   both linking to PARTNER_PROFILE. Shared since 22 November by /hubspot
+   and /hubspot-reps; see the notes in the /hubspot body for why it is
+   built the way it is. Root-level pages only: the screenshot path has
+   no ../ in it. */
+function partnerProof() {
+  return '    <div class="hs-testi">\n' +
+'\n' +
+'      <figure class="hs-testi-body reveal reveal-left">\n' +
+'        <h2 class="hs-testi-title"><span class="q">&ldquo;</span>&thinsp;Responsive &amp; Thorough&thinsp;<span class="q">&rdquo;</span></h2>\n' +
+'        <blockquote class="hs-testi-quote">\n' +
+'          <p>We partnered with RevHops on a complex HubSpot Marketing Hub Enterprise\n' +
+'            implementation, and the experience was excellent from start to finish.\n' +
+'            <span class="hl">James was highly responsive, extremely well-organized, and\n' +
+'            thorough.</span> RevHops put together a clear, structured plan, communicated\n' +
+'            recommendations in a way that was easy to align on, and followed up proactively\n' +
+'            to ensure everyone fully understood the strategy and next steps.</p>\n' +
+'        </blockquote>\n' +
+'        <figcaption class="hs-testi-by">\n' +
+'          <cite>Amy</cite>\n' +
+'          <span class="sep" aria-hidden="true">|</span>\n' +
+'          <span>VP of Client Services</span>\n' +
+'        </figcaption>\n' +
+      fiveStars('hs-testi-stars').replace(/^ {10}/gm, '        ') +
+'      </figure>\n' +
+'\n' +
+'\n' +
+'      <div class="hs-testi-proof reveal reveal-right">\n' +
+'        <a class="hs-testi-shot" href="' + PARTNER_PROFILE + '"\n' +
+'           target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">\n' +
+'          <img src="assets/img/hubspot-partner-profile.webp"\n' +
+'               alt="" loading="lazy">\n' +
+'        </a>\n' +
+'        <a class="text-link hs-testi-link" href="' + PARTNER_PROFILE + '"\n' +
+'           target="_blank" rel="noopener">View our HubSpot partner profile\n' +
+'           <span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
+'      </div>\n' +
+'\n' +
+'    </div>\n';
+}
+
 var hubspot = {
   file: 'hubspot.html',
   depth: 0,
@@ -2311,7 +2399,8 @@ var hubspot = {
      the space beside it, rather than the pair of them being centred on each
      other halfway down the band. See .page-hero-markhead. */
   heroClass: 'page-hero-markhead',
-  h1: 'HubSpot',
+  /* James' title, 22 November. It was the bare name until then. */
+  h1: 'HubSpot: The #1 RevOps platform',
   lede: 'An all-in-one, best-in-class platform that unifies sales, marketing, support &amp; finance in one spot.',
 
   /* The badge, contained rather than cropped — see .page-hero-media.is-mark.
@@ -2373,40 +2462,7 @@ var hubspot = {
        The section is tighter than the page's usual rhythm — see
        .hs-testi-section — because one quote in two columns does not need
        the air a full-width block does. */
-    section(
-'    <div class="hs-testi">\n' +
-'\n' +
-'      <figure class="hs-testi-body reveal reveal-left">\n' +
-'        <h2 class="hs-testi-title"><span class="q">&ldquo;</span>&thinsp;Responsive &amp; Thorough&thinsp;<span class="q">&rdquo;</span></h2>\n' +
-'        <blockquote class="hs-testi-quote">\n' +
-'          <p>We partnered with RevHops on a complex HubSpot Marketing Hub Enterprise\n' +
-'            implementation, and the experience was excellent from start to finish.\n' +
-'            <span class="hl">James was highly responsive, extremely well-organized, and\n' +
-'            thorough.</span> RevHops put together a clear, structured plan, communicated\n' +
-'            recommendations in a way that was easy to align on, and followed up proactively\n' +
-'            to ensure everyone fully understood the strategy and next steps.</p>\n' +
-'        </blockquote>\n' +
-'        <figcaption class="hs-testi-by">\n' +
-'          <cite>Amy</cite>\n' +
-'          <span class="sep" aria-hidden="true">|</span>\n' +
-'          <span>VP of Client Services</span>\n' +
-'        </figcaption>\n' +
-      fiveStars('hs-testi-stars').replace(/^ {10}/gm, '        ') +
-'      </figure>\n' +
-'\n' +
-'\n' +
-'      <div class="hs-testi-proof reveal reveal-right">\n' +
-'        <a class="hs-testi-shot" href="' + PARTNER_PROFILE + '"\n' +
-'           target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">\n' +
-'          <img src="assets/img/hubspot-partner-profile.webp"\n' +
-'               alt="" loading="lazy">\n' +
-'        </a>\n' +
-'        <a class="text-link hs-testi-link" href="' + PARTNER_PROFILE + '"\n' +
-'           target="_blank" rel="noopener">View our HubSpot partner profile\n' +
-'           <span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
-'      </div>\n' +
-'\n' +
-'    </div>\n', 'section hs-testi-section') +
+    section(partnerProof(), 'section hs-testi-section') +
 
     /* THE ASK. James' four, in his order. .to-white because the closing
        panel bleeds up over whatever section is last. */
@@ -2420,7 +2476,18 @@ var hubspot = {
                '        <span class="svc-go">' + w.go + ' <span class="arrow">&rarr;</span></span>\n' +
                '      </a>';
       }).join('\n') + '\n' +
-'    </div>\n', 'section to-white')
+'    </div>\n') +
+
+    /* FOR HUBSPOT REPS, added 22 November: one line and a link to
+       /hubspot-reps, in the media kit's ask panel. It sits last, so it is
+       the section that drifts to white under the close. A text link rather
+       than a button: it goes to a page, it does not book anything. */
+    section(
+'    <div class="ask-band reveal">\n' +
+'      <p>HubSpot rep looking for a RevOps expert to help one of your clients?</p>\n' +
+'      <a class="text-link" href="/hubspot-reps">See how we work with reps ' +
+'<span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
+'    </div>\n', 'section-tight to-white rep-ask-section')
 };
 
 /* ---------- the team ----------
@@ -2435,7 +2502,10 @@ var TEAM = [
   {
     name: 'James Ricks',
     role: 'Founder',
-    photo: 'assets/img/james-portrait.webp',
+    /* The light grey studio shot James sent on 22 November, cropped square
+       for .team-photo. The same frame, uncropped, is the media kit's
+       headshot download. */
+    photo: 'assets/img/james-ricks-grey.webp',
     bio: 'Spent 12 years running revenue systems from the inside before ' +
          'starting RevHops, which means he has been the one explaining the ' +
          'forecast to a board as well as the one building it. HubSpot certified, ' +
@@ -2830,20 +2900,26 @@ var callPage = {
      section. Same figure, same circle, same cite line: a second quote
      layout would be a second thing to keep in step for no gain.
 
-     Placeholder copy until James picks the quote. */
-  section(
-'    <figure class="cs-testi call-testi reveal">\n' +
-'      <div class="cs-testi-photo">[Photo]</div>\n' +
+     BLAKE HARDISON'S, since 22 November, read straight out of the Ike entry
+     in CASES rather than typed a second time: words, name, title and photo
+     all come from the case study, so the two pages cannot disagree. */
+  section(callTesti('Ike-Commercial-Real-Estate'), 'section-tight call-testi-section')
+};
+
+function callTesti(slug) {
+  var c = CASES.filter(function (x) { return x.slug === slug; })[0];
+  var q = c && c.copy && c.copy.quote;
+  if (!q) throw new Error('/call testimonial: "' + slug + '" has no quote in CASES');
+  return '    <figure class="cs-testi call-testi reveal">\n' +
+'      <div class="cs-testi-photo"><img src="' + q.photo + '" alt="" aria-hidden="true" loading="lazy"></div>\n' +
 '      <blockquote class="cs-testi-quote quote">\n' +
-'        <p>[One quotation from a client, in their words. Two or three sentences on\n' +
-'          what the work was like and what changed because of it — the thing someone\n' +
-'          hesitating over the calendar above needs to hear.]</p>\n' +
+'        <p>' + q.text + '</p>\n' +
 '        <footer class="quote-by">\n' +
-'          <cite>[Name] <span class="sep">|</span> [Title], [Company]</cite>\n' +
+'          <cite>' + q.cite + '</cite>\n' +
 '        </footer>\n' +
 '      </blockquote>\n' +
-'    </figure>\n', 'section-tight call-testi-section')
-};
+'    </figure>\n';
+}
 
 var clientCallPage = meetingPage({
   file: 'client-call.html',
@@ -3519,9 +3595,10 @@ var RESOURCES = [
   { type: 'videos', title: 'You to the power of AI', video: 'pPQngmSEIe0',
     thumb: 'https://i.ytimg.com/vi/pPQngmSEIe0/maxresdefault.jpg',
     copy: 'INBOUND 2025 keynote from HubSpot CTO, Dharmesh Shah.' },
-  { type: 'videos', title: 'Operating at the Edge with Astronaut Suni Williams', video: 'gaHUAWVb20Q',
-    thumb: 'https://i.ytimg.com/vi/gaHUAWVb20Q/maxresdefault.jpg',
-    copy: 'Our favorite session from UNBOUND 2026' },
+  /* Replaced the Suni Williams session on 22 November, in the same slot. */
+  { type: 'videos', title: 'Revenue Context in the Agentic Era', video: '8UKHdN9YVVo',
+    thumb: 'https://i.ytimg.com/vi/8UKHdN9YVVo/maxresdefault.jpg',
+    copy: 'Hear from Sarika Garg, VP &amp; GM of Revenue Hub @ HubSpot' },
 
   /* ---- downloadables ----
      Gated per item rather than per type: some of these are worth a form and
@@ -4694,7 +4771,7 @@ var HUB_PAGES = [
    The card is a second route to the same page as the text link, so it is
    taken out of the tab order and hidden from screen readers. One story, one
    link to it, announced once. */
-function hubCase(slug) {
+function hubCase(slug, tag) {
   var c = CASES.filter(function (x) { return x.slug === slug; })[0];
   if (!c) throw new Error('hub caseStudy "' + slug + '" is not a slug in CASES');
   var href = '/case-studies/' + c.slug;
@@ -4703,7 +4780,7 @@ function hubCase(slug) {
 '        <img src="' + up(1) + (c.img || 'assets/img/case-study-placeholder.svg') + '" alt="" loading="lazy">\n' +
 '      </a>\n' +
 '      <div class="hub-case-copy reveal">\n' +
-'        <span class="hub-case-tag">See our work in action</span>\n' +
+'        <span class="hub-case-tag">' + (tag || 'See our work in action') + '</span>\n' +
 '        <h2 class="h2">' + c.name + '</h2>\n' +
 '        <p class="lede">' + c.copy.lede + '</p>\n' +
 '        <a class="text-link" href="' + href + '">Read the story <span class="arrow" aria-hidden="true">&rarr;</span></a>\n' +
@@ -5028,6 +5105,11 @@ function mkCred(c) {
 
 var MK_ZIP = 'assets/media-kit/revhops-media-kit.zip';
 var MK_HEADSHOT = 'assets/media-kit/james-ricks-headshot.jpg';
+/* The same photograph with the background taken out, added 22 November for
+   anyone placing James on their own slide or artwork. Cut from the grey
+   original rather than from the checkerboard file he sent, which was a JPEG
+   with the checkerboard painted in and no transparency at all. */
+var MK_HEADSHOT_PNG = 'assets/media-kit/james-ricks-headshot.png';
 
 var mediaKit = {
   file: 'media-kit.html',
@@ -5069,6 +5151,7 @@ var mediaKit = {
 '          <p class="team-role">Founder</p>\n' +
 '          <div class="mk-card-links">\n' +
 '            ' + mkDownload(MK_HEADSHOT, 'Headshot, JPG') + '\n' +
+'            ' + mkDownload(MK_HEADSHOT_PNG, 'Transparent PNG') + '\n' +
 '            <a class="team-social" href="' + TEAM[0].linkedin + '" target="_blank" rel="noopener"\n' +
 '               aria-label="James Ricks on LinkedIn">\n' +
 LI_ICON +
@@ -5162,7 +5245,8 @@ function buildMediaKitZip() {
   var dir = fs.mkdtempSync(path.join(os.tmpdir(), 'revhops-mk-'));
   var when = new Date('2026-01-01T12:00:00Z');
   var files = MK_LOGOS.map(function (l) { return [l.src, l.file]; })
-    .concat([[MK_HEADSHOT, 'james-ricks-headshot.jpg']]);
+    .concat([[MK_HEADSHOT, 'james-ricks-headshot.jpg'],
+             [MK_HEADSHOT_PNG, 'james-ricks-headshot.png']]);
   var names = [];
   try {
     files.forEach(function (f) {
@@ -5188,6 +5272,99 @@ function buildMediaKitZip() {
   }
 }
 
+/* ---------- /hubspot-reps ----------
+
+   Added 22 November. For HubSpot account reps with a customer who needs
+   more than a setup, and for whoever they forward it to. James' brief: we
+   do implementations and migrations of every size across every hub, but
+   where we are at our best is the customer who needs a RevOps expert to
+   guide the strategy, design the process and build the system. The page
+   says that, shows the prices so a rep can set expectations before the
+   first call, and points at the partner directory listing.
+
+   LINKED FROM ONE PLACE, the ask panel at the foot of /hubspot. It is not
+   in the nav or the footer: it is a page reps are sent to, not one a buyer
+   browses to.
+
+   Built entirely from parts other pages already use: the photo header, the
+   art cards off the service pages, the price columns off /pricing
+   (priceSplit) and the review beside the directory screenshot off /hubspot
+   (partnerProof). A price changed in SERVICES or RETAINERS changes here
+   too. Flat paper end to end, like /hubspot. */
+
+var REP_SHINE = [
+  { title: 'Guide the strategy', art: 'revops-bulb',
+    copy: 'We sit down with their leadership and agree what the CRM needs to do for the business, before anyone builds a thing.' },
+  { title: 'Design the process', art: 'flowchart',
+    copy: 'Lifecycle stages, handoffs and pipelines, mapped from first touch to paid invoice so the portal fits how they actually sell.' },
+  { title: 'Set up the tools', art: 'crm-love',
+    copy: 'Then we build it. Hubs configured, data migrated, integrations connected and a team that&rsquo;s trained and using it.' }
+];
+
+var REP_TICKS = [
+  'Happy to join a call before the deal closes',
+  'We&rsquo;ll help scope the hubs and tiers they actually need',
+  'You stay in the loop from kickoff to go-live',
+  'Customers who use what they bought, which makes renewals easier'
+];
+
+var hubspotReps = {
+  file: 'hubspot-reps.html',
+  depth: 0,
+  navCurrent: '/hubspot',
+  title: 'For HubSpot reps — RevHops',
+  description: 'RevHops works alongside HubSpot reps when a customer needs a RevOps expert: strategy, process design and the system to match. HubSpot Platinum Solutions Partner.',
+  h1: 'For HubSpot reps',
+  lede: 'Got a customer who needs more than a setup? We&rsquo;re the RevOps partner who helps them work out the strategy, design the process and build the system to match.',
+
+  /* James on the brand gradient. Cropped by the column, which is wide on a
+     laptop and 16:9 on a phone; `pos` keeps his face in both. */
+  media: { src: 'assets/img/james-ricks-gradient.webp', alt: 'James Ricks, founder of RevHops',
+           pos: '50% 30%' },
+
+  /* The booking button goes straight to the calendar, in a new tab, because
+     this page gets forwarded and a calendar link is the thing worth
+     forwarding. The partner listing is the second ask, as a text link. */
+  headButtons: '          <a class="btn btn-primary" href="' + BOOKING_PAGE + '" target="_blank" rel="noopener">Book time with James</a>\n' +
+               '          <a class="text-link" href="' + PARTNER_PROFILE + '" target="_blank" rel="noopener">Our HubSpot partner listing ' +
+               '<span class="arrow" aria-hidden="true">&rarr;</span></a>',
+
+  body:
+
+    /* WHERE WE SHINE. The breadth in the subheading, the three things we
+       are best at in the cards. Same art cards as "What you get" on the
+       service pages. */
+    section(
+      secHead('Where we <span class="hl">really shine</span>',
+              'We&rsquo;re happy to take on implementations and migrations of every shape and size, across all six hubs. We&rsquo;re at our best when your customer needs a RevOps expert to lead the way.') +
+'    <div style="margin-top:clamp(22px,2.6vw,34px)">\n' +
+      pcards(REP_SHINE.map(function (d) {
+        return { title: d.title, copy: d.copy, art: d.art, media: true };
+      }), 'pcards-3') +
+'    </div>\n') +
+
+    /* WORKING WITH REPS. A heading, a line and four ticks in two columns:
+       what a rep gets from bringing us in, said plainly. */
+    section(
+      secHead('We love working with HubSpot reps',
+              'Some of our favorite projects started with a rep who could see a customer needed more than software. We&rsquo;ll work right alongside you to help them grow better.') +
+'    <div class="reveal" style="margin-top:clamp(22px,2.6vw,34px)">\n' +
+'        ' + ticks(REP_TICKS, 'ticks-2') + '\n' +
+'    </div>\n') +
+
+    /* PRICING, the /pricing columns verbatim, so a rep can tell a customer
+       what to expect before anyone is on a call. */
+'\n<section class="section pr-split-section">\n' +
+'  <div class="shell">\n' +
+    priceSplit() +
+'  </div>\n' +
+'</section>\n' +
+
+    /* THE DIRECTORY LISTING, as /hubspot shows it. Last, so it drifts to
+       white under the close. */
+    section(partnerProof(), 'section hs-testi-section to-white')
+};
+
 /* OFF THE SITE, 17 September. `about` is still built above and is still
    edited like any other page, but it is NOT in PAGES, so about.html is not
    written and nothing serves /about. The file was deleted from the repo the
@@ -5200,7 +5377,7 @@ var PAGES = [servicesIndex]
   .concat(CASES.map(casePage))
   .concat([resourcesIndex])
   .concat(GATED.map(resourcePage))
-  .concat([pricing, hubspot, pipedrive, contact, audit, newsletter, terms, privacy, mediaKit, callPage, clientCallPage, puzzle, hop])
+  .concat([pricing, hubspot, hubspotReps, pipedrive, contact, audit, newsletter, terms, privacy, mediaKit, callPage, clientCallPage, puzzle, hop])
   .concat(HUB_PAGES.map(hubPage));
 
 var written = 0;

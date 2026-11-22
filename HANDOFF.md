@@ -5,7 +5,7 @@ of play; the README is how the thing is built.
 
 **Folder:** `~/Downloads/Claude/revhops.com` — this folder *is* the site.
 **Deadline:** live by 14 September 2026.
-**Current build stamp:** `a92f83367e` — derived from a hash of the assets by
+**Current build stamp:** `8fd73b8fcd` — derived from a hash of the assets by
 `tools/build-pages.js`, so it cannot go stale and nothing has to be typed
 
 ---
@@ -26,6 +26,97 @@ commit, 72 files tracked, `tools/node_modules` and `.DS_Store` ignored. So:
   not work as written. See "Deploying to GitHub Pages" in the README.
 
 ---
+
+## 22 November: new photos, /hubspot-reps, shimmer, and case studies on service pages
+
+**James' photos are new everywhere.** He sent three versions of one studio
+shot: brand gradient, light grey, and a "transparent" one that turned out to
+be a JPEG with a checkerboard painted into it. Where each went:
+
+- `assets/img/james-ricks-about.webp`: gradient, cropped 4:5, the back image
+  of the homepage About pair.
+- `assets/img/james-ricks-gradient.webp`: gradient, full square, the photo
+  in the `/hubspot-reps` header. Cropped by the column, with `pos: '50% 30%'`
+  on the hero `media` (new field, becomes `object-position`) so his face
+  survives both the wide laptop crop and the 16:9 phone crop.
+- `assets/img/james-ricks-grey.webp`: grey, square, `TEAM[0].photo`, so the
+  media kit card and the unbuilt `/about` card.
+- `assets/media-kit/james-ricks-headshot.jpg`: grey, full frame, replacing
+  the old download in place. `james-ricks-headshot.png` is new: a real
+  transparent cut-out made from the grey original, offered as a second
+  download ("Transparent PNG") and added to the media kit zip.
+
+`assets/img/james-portrait.webp` is orphaned and nothing references it. The
+puzzle's `portrait.webp` is not James and was left alone.
+
+**Case study cards.** The homepage rail names one service per card, always
+`svc[0]` from `CASES`, which is now documented as the case's headline service.
+Ike and Davani had their `svc` lists reordered for it (Ike leads with CRM
+implementations, Davani with lead to cash). The cards on `/services` and
+`/case-studies` carry the client name only; `caseCard()` no longer writes
+`.case-svc`, but keeps every `data-` attribute because the filters read them.
+`tools/smoke.js` fails if a homepage card names anything other than one.
+
+**`/hubspot-reps` is new**, `hubspot-reps.html`, built from `hubspotReps` in
+`tools/build-pages.js` (defined just above `PAGES`, because it uses `ART`).
+For HubSpot account reps with a customer who needs a RevOps expert. Header
+with the photo, a "Book time with James" button straight to the HubSpot
+scheduler page (`BOOKING_PAGE`, which is `BOOKING_DEFAULT` without
+`?embed=true`, new tab) and a text link to the partner listing; three art
+cards on where we shine; four ticks on working with reps; the `/pricing`
+columns; the partner profile block; the close. **The copy on it is ours, not
+James'**, and the four ticks make light promises (joining a pre-close call,
+keeping the rep posted) that he should confirm.
+
+Two pieces were factored out so the page reuses rather than copies:
+`priceSplit()` (the two `/pricing` columns, output byte-identical) and
+`partnerProof()` (Amy's review beside the directory screenshot, off
+`/hubspot`). A price changed in `SERVICES` or `RETAINERS` changes on both
+pages.
+
+It is linked from one place: a new `.ask-band` panel at the foot of
+`/hubspot`, just before the close ("HubSpot rep looking for a RevOps expert
+to help one of your clients?"). `.ask-band` shares the media kit's `.mk-ask`
+rule. Not in the nav or footer, by design. Listed in `llms.txt`.
+
+**`/hubspot`'s title** is James' "HubSpot: The #1 RevOps platform". Two lines
+at 1440, inside the rule.
+
+**Each service page shows one client** between "What you get" and the
+scheduler, using `hubCase()` off the hub pages, so it is the same block on
+all eleven pages. `hubCase(slug, tag)` takes the label now; the hub pages
+still default to "See our work in action". On a service page the label is
+"<Service> in action" (`caseTag` overrides it where that reads badly) and the
+heading is the client, which says whose work it was without saying "case
+study for a client who used this service". `caseStudy` replaced the unused
+`caseIdx` on each `SERVICES` entry, and **the build throws if the chosen case
+is not tagged with that service in `CASES`**, so the implied claim stays
+true. Solution design: Ixly. CRM implementations: Ike. Support retainers:
+Core Income. RevOps consulting: Ignite. Lead to cash: Davani.
+
+**The shimmer.** "Ready to hop with RevHops?" and the homepage headline
+carry a slow drift of colour through the letters, sampled from James'
+gradient artwork (navy, teal, slate, mauve, tan and peach in light; cream,
+peach, white and sky blue in dark, because each theme's ground swallows the
+other half). CSS only, in a SHIMMER block at the foot of `site.css`,
+selected by `.start-shout` and `.mat-head .h1` so no markup changed; `.shimmer`
+is there for anything else. It loops seamlessly, stops under reduced motion,
+and falls back to the plain ink where `background-clip: text` is missing.
+The padding plus matching negative margin on it is load-bearing: without it
+the descenders of "p" and "y" fall outside the clipped box and vanish.
+
+**`/call`'s testimonial is Blake Hardison's**, read out of the Ike entry in
+`CASES` by `callTesti()`, photo and all. No more placeholder.
+
+**`/resources`**: the Suni Williams video is replaced in the same slot by
+"Revenue Context in the Agentic Era" (`8UKHdN9YVVo`), Sarika Garg. Its
+thumbnail is YouTube's `maxresdefault`, which could not be checked from the
+session that made the change; if the card shows a grey placeholder, switch
+that one entry's `thumb` to `hqdefault.jpg`.
+
+**Not touched, but noticed:** `llms.txt` still quotes old prices in its
+Services section (solution design from $6,500, implementations from $18,000)
+that disagree with `/pricing`.
 
 ## 21 November: the client portal link
 

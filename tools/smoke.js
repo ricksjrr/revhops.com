@@ -329,6 +329,13 @@ console.log('\n— case rail —');
   /data-case-prev/.test(js) ? ok('arrows wired in site.js') : bad('arrows are not wired');
   d.querySelectorAll('.case-card').length === 9
     ? ok('9 case cards') : bad(d.querySelectorAll('.case-card').length + ' case cards');
+  // 22 Nov: one service under each client's name, never two or three. James
+  // asked for it so the row reads uniform; a second line on one card is what
+  // made them uneven before.
+  const svcCounts = [...d.querySelectorAll('.case-card')].map(c => c.querySelectorAll('.case-svc > span').length);
+  svcCounts.every(n => n === 1)
+    ? ok('every case card names exactly one service')
+    : bad('case cards name ' + svcCounts.join('/') + ' services, should be one each');
   const h = d.querySelector('.case-head .h2').textContent.trim();
   h === "We've hopped with some of the best" ? ok('heading is "' + h + '"') : bad('heading is "' + h + '"');
   d.querySelector('.case-cta') ? bad('see-all CTA came back') : ok('no see-all CTA');
@@ -438,6 +445,9 @@ console.log('\n— about —');
   mul(front) > mul(back) ? ok('front tilts harder than back, ' + mul(front) + 'deg to ' + mul(back) + 'deg')
                          : bad('both tilt the same, the pair will read flat');
   d.querySelector('.about-stack[data-tilt]') ? ok('pair wired for tilt') : bad('no data-tilt on the pair');
+  // 22 Nov: the photograph James sent, on the brand gradient
+  /james-ricks-about\.webp/.test(imgs[0].getAttribute('src'))
+    ? ok('back image is the November photograph') : bad('back image is not james-ricks-about.webp');
   // the front image is the Platinum badge now, which is content rather than
   // decoration, so it carries a real alt and is NOT hidden
   (imgs[1].getAttribute('alt') && imgs[1].getAttribute('aria-hidden') !== 'true')

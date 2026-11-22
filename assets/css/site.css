@@ -1964,9 +1964,10 @@ main { overflow-x: clip; }
    figures on 15 September: a card is the door to the story, and a number
    with no page around it is a claim the visitor cannot check yet.
 
-   Set like the eyebrows elsewhere, in the warm accent, one per line and
-   two at most: a third turns the foot of the card into a list, and a card
-   is a door rather than an index. */
+   Set like the eyebrows elsewhere, in the warm accent. ONE, since 22
+   November, and only on the homepage rail: two on one card and three on the
+   next read as uneven, and a card is a door rather than an index. The
+   /services and /case-studies cards carry the client's name alone. */
 .case-svc {
   display: flex;
   flex-direction: column;
@@ -7638,7 +7639,10 @@ div.res-card .res-go { color: var(--muted); }
 @media (max-width: 700px) { .pcards.mk-ways { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- the ask under the four ways ---------- */
-.mk-ask {
+/* .ask-band is the same panel, borrowed on 22 November for the HubSpot rep
+   line at the foot of /hubspot. One look for "a sentence and the thing to
+   do about it", wherever it sits. */
+.mk-ask, .ask-band {
   margin-top: clamp(16px, 1.8vw, 24px);
   display: flex;
   flex-wrap: wrap;
@@ -7652,7 +7656,7 @@ div.res-card .res-go { color: var(--muted); }
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
 }
-.mk-ask p {
+.mk-ask p, .ask-band p {
   margin: 0;
   font-family: var(--font-head);
   font-weight: 700;
@@ -7666,4 +7670,84 @@ div.res-card .res-go { color: var(--muted); }
   /* a phone: the badge sits above its words rather than squeezing them */
   .mk-cred { flex-direction: column; align-items: flex-start; }
   .mk-font { gap: 16px; }
+}
+
+
+/* ==========================================================================
+   SHIMMER
+   Added 22 November. The colours of James' gradient artwork drift through
+   the letters of the two biggest lines on the site: the homepage headline
+   and "Ready to hop with RevHops?" at the foot of every page. Selected by
+   where they are rather than by a class in the markup, so the close on every
+   generated page and the slider-built headline both pick it up with no
+   markup change. `.shimmer` is there for anything else that wants it.
+
+   THE INK IS SAMPLED FROM THE ARTWORK, NOT INVENTED, and the two themes
+   take different halves of it:
+     light  navy, then the artwork's teal, slate, mauve and tan, with its
+            peach as the band that passes through. The pale end (cream,
+            sky blue, white) is left out because on paper it measures
+            about 1.4:1 and a letter that colour simply disappears.
+     dark   the pale end, for the same reason the other way round: on the
+            navy ground teal measures about 1.3:1.
+   Both loops start and end on the theme's own ink, so a frame caught at
+   rest reads as the heading it always was.
+
+   It loops by moving the background exactly one tile (`200%` on a `200%`
+   wide image), so there is no jump at the seam. Reduced motion holds it
+   still on its first frame. Browsers without background-clip: text keep
+   the plain `color` they always had, which is why the transparent fill is
+   inside @supports and nowhere else. */
+.shimmer,
+.start-shout,
+.mat-head .h1 {
+  --shimmer: linear-gradient(100deg,
+    #304157 0%, #304157 12%,
+    #3B667C 22%, #5F7585 30%, #8E8885 37%, #B29B8A 43%,
+    #DFB995 50%,
+    #B29B8A 56%, #8E8885 62%, #6A8094 70%, #3B667C 78%,
+    #304157 88%, #304157 100%);
+}
+:root[data-theme="dark"] .shimmer,
+:root[data-theme="dark"] .start-shout,
+:root[data-theme="dark"] .mat-head .h1 {
+  --shimmer: linear-gradient(100deg,
+    #F2F6FA 0%, #F2F6FA 6%,
+    #FEF6EA 14%, #F9D2AA 24%, #DFB995 32%, #F9D2AA 40%,
+    #FFFFFF 47%, #BEDAEF 54%, #CCDCE6 62%,
+    #F9D2AA 72%, #FEF6EA 84%,
+    #F2F6FA 94%, #F2F6FA 100%);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shimmer,
+  .start-shout,
+  .mat-head .h1 {
+    background-image: var(--shimmer);
+    background-size: 200% 100%;
+    background-repeat: repeat;
+    background-position: 0% 50%;
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer-drift 11s linear infinite;
+    /* A clipped background only paints inside the element's own box, and
+       at these tight line-heights the descenders of "p" and "y" hang below
+       it. Without this the bottom of every descender is simply missing.
+       The padding grows the box and the matching negative margin gives the
+       room back, so nothing around the heading moves. */
+    padding: .06em .05em .16em;
+    margin-block: -.06em -.16em;
+    margin-inline: -.05em;
+  }
+  /* the two halves of the homepage headline are spans, and a span that
+     sets its own colour would paint over the clipped background */
+  .mat-head .h1 span { -webkit-text-fill-color: inherit; color: inherit; }
+}
+@keyframes shimmer-drift {
+  from { background-position: 0% 50%; }
+  to   { background-position: -200% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .start-shout, .mat-head .h1 { animation: none; }
 }

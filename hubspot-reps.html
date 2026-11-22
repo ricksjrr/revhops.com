@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For HubSpot reps — RevHops</title>
+<meta name="description" content="RevHops works alongside HubSpot reps when a customer needs a RevOps expert: strategy, process design and the system to match. HubSpot Platinum Solutions Partner.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RevHops">
+<meta property="og:title" content="For HubSpot reps — RevHops">
+<meta property="og:description" content="RevHops works alongside HubSpot reps when a customer needs a RevOps expert: strategy, process design and the system to match. HubSpot Platinum Solutions Partner.">
+<meta property="og:url" content="https://revhops.com/hubspot-reps">
+<meta property="og:image" content="https://revhops.com/assets/img/og-default.png?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="RevHops: Revenue operations for B2B SaaS and Professional Service teams ready to grow">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/revhops-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&family=Lato:wght@300;400;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=8fd73b8fcd">
+
+<!-- Theme before the first paint, and no scroll restoration on reload.
+     Both have to be inline and in the head: read the saved theme any later
+     and anyone on dark gets a white flash, and a restored scroll position a
+     few pixels down the page lands with the nav already collapsed. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('revhops-theme');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) { /* private mode: light theme, no toggle memory, nothing breaks */ }
+
+  if ('scrollRestoration' in history && !location.hash) {
+    history.scrollRestoration = 'manual';
+  }
+})();
+</script>
+
+<!-- HubSpot tracking, portal 46722926. Async and deferred, so it never
+     blocks the first paint. Goes in the head of every public page. -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/46722926.js"></script>
+</head>
+<body>
+
+<!-- ============================= NAV =============================
+     Identical on every page. Two states: transparent at rest so the header
+     circle runs through it, a floating navy bar once [data-nav-clear] has
+     scrolled past. Generated — edit NAV_ITEMS in tools/build-pages.js. -->
+<header class="nav" data-nav>
+  <div class="shell nav-inner">
+    <a class="brand" href="./" aria-label="RevHops home">
+      <img class="brand-base" src="assets/img/revhops-logo.png" alt="revhops">
+      <img class="brand-alt" src="assets/img/revhops-logo-white.png" alt="" aria-hidden="true">
+    </a>
+    <nav class="nav-links" data-nav-links aria-label="Primary">
+      <a href="services">Services</a>
+      <a href="case-studies">Case studies</a>
+      <a href="pricing">Pricing</a>
+      <a href="hubspot" aria-current="page">HubSpot</a>
+      <a href="resources">Resources</a>
+      <a href="contact">Contact</a>
+      <a class="nav-portal-link" href="https://portal.revhops.com">Client portal</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" data-theme-toggle type="button"
+              aria-pressed="false" aria-label="Switch to the dark theme">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.2v2.4M12 19.4v2.4M4.1 4.1l1.7 1.7M18.2 18.2l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.1 19.9l1.7-1.7M18.2 5.8l1.7-1.7"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.1 14.6A8.4 8.4 0 0 1 9.4 3.9a8.4 8.4 0 1 0 10.7 10.7z"/>
+        </svg>
+      </button>
+      <a class="btn btn-outline" href="https://portal.revhops.com">Client portal</a>
+      <a class="btn btn-primary" href="call">Schedule a discovery call</a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO =====================
+     Type left, artwork bleeding off the right edge. The H1 carries
+     data-nav-clear: the bar collapses as it reaches the title. -->
+<section class="page-hero">
+  <div class="shell">
+    <div class="page-hero-inner">
+      <div class="page-hero-text">
+        <h1 class="h1" data-nav-clear>For HubSpot reps</h1>
+        <p class="lede">Got a customer who needs more than a setup? We&rsquo;re the RevOps partner who helps them work out the strategy, design the process and build the system to match.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://meetings.hubspot.com/revhops/discovery-call" target="_blank" rel="noopener">Book time with James</a>
+          <a class="text-link" href="https://ecosystem.hubspot.com/marketplace/solutions/revhops" target="_blank" rel="noopener">Our HubSpot partner listing <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+      <div class="page-hero-media">
+        <img src="assets/img/james-ricks-gradient.webp" alt="James Ricks, founder of RevHops" style="object-position:50% 30%">
+      </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="sec-head sec-head-left reveal">
+      <h2 class="h2">Where we <span class="hl">really shine</span></h2>
+      <p class="sec-sub">We&rsquo;re happy to take on implementations and migrations of every shape and size, across all six hubs. We&rsquo;re at our best when your customer needs a RevOps expert to lead the way.</p>
+    </div>
+    <div style="margin-top:clamp(22px,2.6vw,34px)">
+    <div class="pcards pcards-3">
+        <div class="pcard reveal">
+          <span class="res-thumb pcard-thumb is-art"><svg class="rh-art" viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M98 194v-12c0-18-30-32-30-66a52 52 0 0 1 104 0c0 34-30 48-30 66v12z"/><path d="M100 210h40M106 226h28"/><path d="M108 194v-30l-10-26M132 194v-30l10-26M98 138c7 6 15 6 22 0 7 6 15 6 22 0"/><path d="M42.8 102C40.2 97 25.2 97 25.2 105.8C25.2 113.2 42.8 110.8 42.8 118.2C42.8 127 27.8 127 25.2 122"/><path d="M34 93.2V130.8"/><path d="M214.8 102C212.2 97 197.2 97 197.2 105.8C197.2 113.2 214.8 110.8 214.8 118.2C214.8 127 199.8 127 197.2 122"/><path d="M206 93.2V130.8"/><path d="M67.3 31.6C65.2 27.4 52.6 27.4 52.6 34.8C52.6 41 67.3 39 67.3 45.2C67.3 52.6 54.8 52.6 52.6 48.4"/><path d="M60 24.2V55.8"/><path d="M187.3 31.6C185.2 27.4 172.7 27.4 172.7 34.8C172.7 41 187.3 39 187.3 45.2C187.3 52.6 174.8 52.6 172.7 48.4"/><path d="M180 24.2V55.8"/></svg></span>
+          <h3 class="pcard-title">Guide the strategy</h3>
+          <p class="pcard-copy">We sit down with their leadership and agree what the CRM needs to do for the business, before anyone builds a thing.</p>
+        </div>
+        <div class="pcard reveal">
+          <span class="res-thumb pcard-thumb is-art"><svg class="rh-art" viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="78" y="14" width="84" height="34" rx="17"/><path d="M120 48v14"/><path d="M114 56l6 7 6-7"/><path d="M120 66l34 32-34 32-34-32z"/><path d="M86 98H46v44"/><path d="M40 136l6 7 6-7"/><path d="M154 98h40v44"/><path d="M188 136l6 7 6-7"/><rect x="14" y="148" width="64" height="42" rx="8"/><rect x="162" y="148" width="64" height="42" rx="8"/><path d="M46 190v39h28"/><path d="M68 223l7 6-7 6"/><path d="M194 190v39h-28"/><path d="M172 223l-7 6 7 6"/><rect x="78" y="212" width="84" height="34" rx="17"/></svg></span>
+          <h3 class="pcard-title">Design the process</h3>
+          <p class="pcard-copy">Lifecycle stages, handoffs and pipelines, mapped from first touch to paid invoice so the portal fits how they actually sell.</p>
+        </div>
+        <div class="pcard reveal">
+          <span class="res-thumb pcard-thumb is-art"><svg class="rh-art" viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="70" width="212" height="170" rx="16"/><path d="M14 100h212"/><circle cx="34" cy="85" r="4"/><circle cx="50" cy="85" r="4"/><circle cx="66" cy="85" r="4"/><path d="M70 100v140"/><path d="M30 124h24M30 148h24M30 172h18"/><circle cx="106" cy="134" r="18"/><path d="M136 126h64M136 144h40"/><rect x="88" y="172" width="36" height="48" rx="6"/><rect x="136" y="172" width="36" height="34" rx="6"/><rect x="184" y="172" width="26" height="22" rx="6"/><path d="M186 58c-24-15-32-28-26-38 6-10 20-9 26 1 6-10 20-11 26-1 6 10-2 23-26 38z"/></svg></span>
+          <h3 class="pcard-title">Set up the tools</h3>
+          <p class="pcard-copy">Then we build it. Hubs configured, data migrated, integrations connected and a team that&rsquo;s trained and using it.</p>
+        </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="sec-head sec-head-left reveal">
+      <h2 class="h2">We love working with HubSpot reps</h2>
+      <p class="sec-sub">Some of our favorite projects started with a rep who could see a customer needed more than software. We&rsquo;ll work right alongside you to help them grow better.</p>
+    </div>
+    <div class="reveal" style="margin-top:clamp(22px,2.6vw,34px)">
+        <ul class="ticks ticks-2">
+          <li>Happy to join a call before the deal closes</li>
+          <li>We&rsquo;ll help scope the hubs and tiers they actually need</li>
+          <li>You stay in the loop from kickoff to go-live</li>
+          <li>Customers who use what they bought, which makes renewals easier</li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section pr-split-section">
+  <div class="shell">
+    <div class="pr-split">
+
+    <!-- one-time projects -->
+    <div class="pr-col" id="projects">
+    <div class="sec-head sec-head-left reveal">
+      <h2 class="h2">One-time projects</h2>
+      <p class="sec-sub">Scope written down and agreed before anything starts. If the scope moves we requote before the work does, not after.</p>
+    </div>
+    <div class="price-teaser pr-grid reveal">
+      <a class="price-teaser-cell" href="services/solution-design">
+        <span class="price-teaser-label">Solution design</span>
+        <span class="price-teaser-fig">$3,000<small>Fixed price</small></span>
+        <p class="price-teaser-note">We’ll help you identify where you’re at, where you want to get to and the gap between the two. Required for all implementation projects.</p>
+        <span class="text-link pr-cell-go">Read more <span class="arrow">&rarr;</span></span>
+      </a>
+      <a class="price-teaser-cell" href="services/lead-to-cash-process-mapping">
+        <span class="price-teaser-label">Lead to cash process mapping</span>
+        <span class="price-teaser-fig">$4,200<small>Fixed price</small></span>
+        <p class="price-teaser-note">We’ll map out every step from new lead to paid invoice. For most teams, this will be the first time you’ve seen the whole thing at once.</p>
+        <span class="text-link pr-cell-go">Read more <span class="arrow">&rarr;</span></span>
+      </a>
+      <a class="price-teaser-cell" href="services/crm-implementations">
+        <span class="price-teaser-label">CRM implementations</span>
+        <span class="price-teaser-fig">From $5,000<small>Scoped and quoted after design</small></span>
+        <p class="price-teaser-note">Whether you’re adding a CRM for the first time or migrating from old legacy tools, we’ll build it from start to finish.</p>
+        <span class="text-link pr-cell-go">Read more <span class="arrow">&rarr;</span></span>
+      </a>
+    </div>
+    </div>
+
+    <!-- monthly retainer -->
+    <div class="pr-col" id="retainers">
+    <div class="sec-head sec-head-left reveal">
+      <h2 class="h2">Ongoing monthly support</h2>
+      <p class="sec-sub">RevOps consulting and HubSpot support on one retainer. The rate is set by how long you commit, not by how many hours you use.</p>
+    </div>
+    <div class="price-teaser pr-grid reveal">
+      <div class="price-teaser-cell pr-static">
+        <span class="price-teaser-label">Month to month</span>
+        <span class="price-teaser-fig">$4,250<small class="is-unit">/mo</small></span>
+        <p class="price-teaser-note">No commitment. Thirty days notice, either way.</p>
+      </div>
+      <div class="price-teaser-cell pr-static">
+        <span class="price-teaser-label">3 month commitment</span>
+        <span class="price-teaser-fig">$3,850<small class="is-unit">/mo</small></span>
+        <p class="price-teaser-note">Long enough to finish the work that does not fit inside one month.</p>
+      </div>
+      <div class="price-teaser-cell pr-static">
+        <span class="price-teaser-label">6+ month commitment</span>
+        <span class="price-teaser-fig">$3,500<small class="is-unit">/mo</small></span>
+        <p class="price-teaser-note">Adds one full day on site every quarter, at our expense.</p>
+      </div>
+    </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section hs-testi-section to-white">
+  <div class="shell">
+    <div class="hs-testi">
+
+      <figure class="hs-testi-body reveal reveal-left">
+        <h2 class="hs-testi-title"><span class="q">&ldquo;</span>&thinsp;Responsive &amp; Thorough&thinsp;<span class="q">&rdquo;</span></h2>
+        <blockquote class="hs-testi-quote">
+          <p>We partnered with RevHops on a complex HubSpot Marketing Hub Enterprise
+            implementation, and the experience was excellent from start to finish.
+            <span class="hl">James was highly responsive, extremely well-organized, and
+            thorough.</span> RevHops put together a clear, structured plan, communicated
+            recommendations in a way that was easy to align on, and followed up proactively
+            to ensure everyone fully understood the strategy and next steps.</p>
+        </blockquote>
+        <figcaption class="hs-testi-by">
+          <cite>Amy</cite>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>VP of Client Services</span>
+        </figcaption>
+        <div class="stars hs-testi-stars" role="img" aria-label="Five out of five">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>
+        </div>
+      </figure>
+
+
+      <div class="hs-testi-proof reveal reveal-right">
+        <a class="hs-testi-shot" href="https://ecosystem.hubspot.com/marketplace/solutions/revhops"
+           target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/hubspot-partner-profile.webp"
+               alt="" loading="lazy">
+        </a>
+        <a class="text-link hs-testi-link" href="https://ecosystem.hubspot.com/marketplace/solutions/revhops"
+           target="_blank" rel="noopener">View our HubSpot partner profile
+           <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEXT STEPS =====================
+     The page's closing full stop. Pulled up over the section above by
+     --start-bleed, which is why that section drifts to white. -->
+<section class="section start-section">
+  <div class="start-wide reveal">
+    <h2 class="start-shout">Ready to hop <br>with RevHops?</h2>
+    <a class="btn btn-primary btn-lg" href="call">Schedule a discovery call</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer">
+  <div class="shell">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <img class="footer-mark" src="assets/img/revhops-logo-white.png" alt="revhops">
+        <p class="footer-pitch">We help revenue growth teams make the hop from chaos to clarity through people, systems &amp; tools.</p>
+        <a class="footer-mail" href="mailto:team@revhops.com">team@revhops.com</a>
+        <p class="footer-place">Based out of Phoenix, AZ</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <h4><a href="services">Services</a></h4>
+          <ul class="stack gap-8">
+            <li><a href="services/solution-design">Solution design</a></li>
+            <li><a href="services/crm-implementations">CRM implementations</a></li>
+            <li><a href="services/hubspot-support-retainers">HubSpot support retainers</a></li>
+            <li><a href="services/revops-consulting">RevOps consulting</a></li>
+            <li><a href="services/lead-to-cash-process-mapping">Lead to cash mapping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul class="stack gap-8">
+            <li><a href="pricing">Pricing</a></li>
+            <li><a href="contact">Contact</a></li>
+            <li><a href="call">Schedule a call</a></li>
+            <li><a href="https://portal.revhops.com">Client portal</a></li>
+          </ul>
+        </div>
+        <!-- RESOURCES, added 11 September. Four destinations that already
+             exist: the blog lives in HubSpot at /resources/blog, and the
+             other three are the shelves on /resources. Case studies, the
+             puzzle and the run moved out of Company on the same day rather
+             than being listed in both places. -->
+        <div>
+          <h4><a href="resources">Resources</a></h4>
+          <ul class="stack gap-8">
+            <li><a href="resources/blog">Blog</a></li>
+            <li><a href="case-studies">Case studies</a></li>
+            <li><a href="newsletter">Newsletter</a></li>
+            <li><a href="resources#games">Games</a></li>
+          </ul>
+        </div>
+        <!-- PLATFORMS, added 17 September. HubSpot and Pipedrive moved out
+             of Company into a column of their own, HubSpot first. -->
+        <div>
+          <h4>Platforms</h4>
+          <ul class="stack gap-8">
+            <li><a href="hubspot">HubSpot</a></li>
+            <li><a href="pipedrive">Pipedrive</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Two reversed partner marks, stacked and set to one width so they
+           read as a single lockup rather than the logo wall that got the
+           first Pipedrive badge pulled. Both are white artwork on the navy:
+           no chip, no filter, and 0% of either mark's ink falls under 3:1.
+           The Pipedrive mark is the green Authorized Partner badge with its
+           box dropped, so it is the same artwork, reversed. -->
+      <div class="footer-badges">
+        <a class="footer-badge footer-badge-hubspot"
+           href="https://ecosystem.hubspot.com/marketplace/solutions/revhops"
+           target="_blank" rel="noopener"
+           aria-label="RevHops on the HubSpot partner directory">
+          <img src="assets/img/hubspot-platinum-badge-white.webp"
+               alt="HubSpot Platinum Solutions Partner" loading="lazy">
+        </a>
+        <a class="footer-badge footer-badge-pipedrive"
+           href="https://app.pipedrive.com/affiliate/pdp-revhops?utm_source=RevHops&amp;utm_medium=partners_program&amp;utm_content=copy_text&amp;utm_term=pdp-revhops"
+           target="_blank" rel="noopener"
+           aria-label="RevHops is a Pipedrive Authorized Partner">
+          <img src="assets/img/pipedrive-partner-badge-white.webp"
+               alt="Pipedrive Authorized Partner" loading="lazy">
+        </a>
+      </div>
+
+    </div>
+
+    <!-- The legal line sits on its own row above the copyright, slashes
+         between the three, both rows centred. It used to sit beside the
+         copyright, which read as one long sentence that happened to have
+         links in it. -->
+    <div class="footer-bottom">
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="terms">Terms of Service</a>
+        <span class="footer-legal-sep" aria-hidden="true">/</span>
+        <a href="privacy">Privacy Policy</a>
+        <span class="footer-legal-sep" aria-hidden="true">/</span>
+        <a href="media-kit">Media kit</a>
+        <span class="footer-legal-sep" aria-hidden="true">/</span>
+        <a href="llms.txt">LLMs.txt</a>
+      </nav>
+      <span class="footer-copy">&copy; <span data-year>2026</span> RevHops. All rights reserved.</span>
+    </div>
+
+  </div>
+</footer>
+
+<button class="to-top" data-to-top type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="assets/js/site.js?v=8fd73b8fcd"></script>
+</body>
+</html>
