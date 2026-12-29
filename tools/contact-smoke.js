@@ -235,9 +235,6 @@ function submitWith(respond) {
     form.hidden && !d.querySelector('[data-form-ok]').hidden
       ? ok('and the form is replaced by the sent state, so nobody sends it twice')
       : bad('the form is still on screen after sending');
-    d.querySelector('[data-form-intro]').hidden
-      ? ok('the line counting the questions goes with it')
-      : bad('the intro line is still describing a form that has gone');
   }
 
   {

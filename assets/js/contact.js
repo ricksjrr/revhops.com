@@ -196,10 +196,6 @@
   function done() {
     if (!okBox) return;
     form.hidden = true;
-    /* The line above the form counts the questions. Left on screen over the
-       sent state it is describing a form that is no longer there. */
-    var intro = document.querySelector('[data-form-intro]');
-    if (intro) intro.hidden = true;
     okBox.hidden = false;
     /* The heading, not the panel: a focus target that is not itself
        focusable needs the tabindex, and a panel would read its whole

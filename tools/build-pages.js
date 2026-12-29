@@ -2712,9 +2712,9 @@ var contact = {
 '      </noscript>\n' +
 '\n' +
 '      <div class="c-panel" id="panel-message" role="tabpanel" aria-labelledby="tab-message">\n' +
-'        <p class="c-panel-note" data-form-intro>Nine questions, about a minute. All of them are required,\n' +
-'          because the answers are what let us come back with something worth reading.</p>\n' +
-'\n' +
+    /* No line above the form. It used to count the questions and say they
+       were all required; James took it off on 29 December. The fields speak
+       for themselves and the browser says which one is missing. */
 '        <form class="form" data-contact-form\n' +
 '              data-portal="46722926"\n' +
 '              data-form="99d30994-ee79-447b-af6e-bce1cb2728ac">\n' +
@@ -2725,12 +2725,13 @@ var contact = {
         }).join('') +
 '          <div class="field">\n' +
 '            <label for="c-message">What is going on?</label>\n' +
-'            <textarea id="c-message" name="message" required\n' +
-'              placeholder="The symptom is enough. You do not have to have diagnosed it."></textarea>\n' +
+            /* No placeholder. Grey prompt text inside the box reads as a
+               filled field at a glance and has to be dismissed before you
+               can type. Off on 29 December. */
+'            <textarea id="c-message" name="message" required></textarea>\n' +
 '          </div>\n' +
 '          <div class="form-foot">\n' +
 '            <button class="btn btn-primary" type="submit" data-submit>Send message</button>\n' +
-'            <p class="form-note">Nothing here starts a sequence. One reply, from a person.</p>\n' +
 '          </div>\n' +
 '          <p class="form-err" role="alert" data-form-error hidden></p>\n' +
 '        </form>\n' +
