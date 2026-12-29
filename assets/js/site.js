@@ -169,6 +169,13 @@
       } else {
         floating = window.pageYOffset > 8;
       }
+      /* Back at the top of the page it is always the full nav again. The
+         hysteresis above wants the headline 90px clear of the line before
+         the bar expands, and on most pages the headline rests closer to the
+         top than that, so the floating bar used to stay put all the way back
+         up. A few px of slack, and negative values from an iOS overscroll,
+         count as the top. */
+      if (window.pageYOffset <= 4) floating = false;
       nav.classList.toggle('is-floating', floating);
     }
 
