@@ -6810,6 +6810,25 @@ div.res-card .res-go { color: var(--muted); }
 .form-ok[hidden],
 .form-err[hidden] { display: none !important; }
 
+/* THE HONEYPOT, 29 December. Off the screen rather than display:none or
+   visibility:hidden: a bot worth catching skips an input it can see is
+   hidden, and fills one that is merely somewhere else. Width and height of
+   1px with overflow hidden so it cannot stretch the form or leave a gap,
+   and no `required`, which would stop a real person submitting a field
+   they cannot see.
+
+   The wrapper carries aria-hidden and the input tabindex="-1", so nobody
+   reading or tabbing the page ever reaches it. Do not give it a name a
+   browser autofills: the way this trick goes wrong is a password manager
+   filling the trap and locking a real person out of their own form. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* The failure message, in the form's foot where the note was. Warm on the
    leading edge because it is the one place on the site that has to be found
    rather than read. */

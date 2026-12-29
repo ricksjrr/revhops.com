@@ -2715,7 +2715,13 @@ var contact = {
     /* No line above the form. It used to count the questions and say they
        were all required; James took it off on 29 December. The fields speak
        for themselves and the browser says which one is missing. */
-'        <form class="form" data-contact-form\n' +
+    /* data-min-seconds is the time trap: a submission arriving sooner than
+       this after the page loaded is dropped. Nine required fields take a
+       person half a minute; four seconds is a script. It lives in the
+       markup rather than in contact.js so the number can be tuned without
+       touching the script, and so the test suite can switch it off for the
+       cases that are not about timing. */
+'        <form class="form" data-contact-form data-min-seconds="4"\n' +
 '              data-portal="46722926"\n' +
 '              data-form="99d30994-ee79-447b-af6e-bce1cb2728ac">\n' +
         CONTACT_FIELDS.map(function (row) {
@@ -2723,6 +2729,18 @@ var contact = {
                  row.map(contactField).join('') +
                  '          </div>\n';
         }).join('') +
+    /* THE HONEYPOT. A bot that fills every input it can find fills this
+       one; a person never sees it. Mid-form on purpose, because a trap in
+       the last slot is the one a bot that only fills the obvious fields
+       will miss. Its name is deliberately not a word a browser or password
+       manager autofills, which is the way this trick locks real people out
+       of their own form. Nothing reads rh_url but the check in
+       contact.js, and it is never sent to HubSpot. */
+'          <div class="hp-field" aria-hidden="true">\n' +
+'            <label for="c-rh-url">Leave this field empty</label>\n' +
+'            <input id="c-rh-url" name="rh_url" type="text"\n' +
+'                   tabindex="-1" autocomplete="off">\n' +
+'          </div>\n' +
 '          <div class="field">\n' +
 '            <label for="c-message">What is going on?</label>\n' +
             /* No placeholder. Grey prompt text inside the box reads as a

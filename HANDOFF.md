@@ -3,9 +3,9 @@
 Read this first, then `README.md` for the mechanics. This file is the state
 of play; the README is how the thing is built.
 
-**Folder:** `~/Downloads/Claude/revhops.com` — this folder *is* the site.
+**Folder:** `~/Downloads/Folders/Work/Claude/revhops.com` — this folder *is* the site.
 **Deadline:** live by 14 September 2026.
-**Current build stamp:** `8fd73b8fcd` — derived from a hash of the assets by
+**Current build stamp:** `714273cbd6` — derived from a hash of the assets by
 `tools/build-pages.js`, so it cannot go stale and nothing has to be typed
 
 ---
@@ -26,6 +26,84 @@ commit, 72 files tracked, `tools/node_modules` and `.DS_Store` ignored. So:
   not work as written. See "Deploying to GitHub Pages" in the README.
 
 ---
+
+## 29 December: three bits of copy off /contact, and two spam traps on the form
+
+**Copy, at James' word.** Three strings gone from the message panel: the line
+above the form counting the questions and saying all were required, the
+placeholder inside the message box, and the note beside the send button.
+`contact.js` no longer hides the intro line on success and
+`tools/contact-smoke.js` no longer asserts that it does.
+
+### The spam, and what these traps do and do not do
+
+James is getting a run of spam through the form, enough that the new
+submission emails are no longer worth opening.
+
+**Understand the shape of the hole before changing any of this.** The form is
+the site's own markup posting to HubSpot's public forms endpoint, and the
+portal id and form id are both sitting in the page source. HubSpot's spam
+detection lives in its embedded form widget, not in that endpoint. A
+non-HubSpot form is, in HubSpot's own words, completely out of HubSpot's
+hands. So anything that has scraped those two ids once can post straight to
+HubSpot forever and never load this page again.
+
+**Nothing added on 29 December touches that path.** Two traps went on, both
+client side, and both aimed at the commoner and dumber thing — a bot that
+fetches the page, fills every input and submits:
+
+1. **A honeypot.** `rh_url`, in a `.hp-field` wrapper positioned at
+   `left: -9999px`. Off the screen rather than `display: none`, because a bot
+   worth catching skips an input it can see is hidden. `aria-hidden` on the
+   wrapper, `tabindex="-1"` and `autocomplete="off"` on the input, and no
+   `required`. **Do not rename it to anything a browser autofills** — the way
+   this trick fails is a password manager filling the trap and locking a real
+   person out of their own form. It sits mid-form, because a bot that fills
+   only the last input would miss a trap in the last slot.
+2. **A time trap.** `data-min-seconds="4"` on the form; a submission sooner
+   than that after page load is dropped. Nine required fields take a person
+   half a minute. It is an attribute rather than a constant so the number can
+   be tuned without touching the script, and so the suite can switch it off
+   for the tests that are not about timing.
+
+**A tripped trap reports success and sends nothing.** Silence teaches a bot
+nothing about which field gave it away, and anyone who somehow trips one is
+better served by a page that looks normal than by an error naming the trick.
+
+**If the spam continues, that is the answer.** It means the posts are going
+straight to the endpoint, and the only fix is to move the submission behind
+something holding a secret: a Cloudflare Worker (or equivalent) that verifies
+a Turnstile token and forwards clean submissions on, with the form id out of
+the page source. That also means a **new** HubSpot form and archiving the
+current one, because `99d30994-…` is already public and stays reachable for
+as long as it exists.
+
+**Do not "fix" this by switching reCAPTCHA on for the current form.** HubSpot
+rejects API submissions to a form with reCAPTCHA enabled
+(`FORM_HAS_RECAPTCHA_ENABLED`), so it would stop the spam by stopping every
+real submission too.
+
+### The four properties were never created
+
+Checked in portal 46722926 on 29 December: `current_crm`,
+`revenue_team_size`, `revops_biggest_struggle` and `change_timeline` do not
+exist. Only `message` does. So the form has been running its **fallback path**
+since September — the structured post is refused every time and the four
+answers arrive folded into `message` as labelled lines. Nothing is lost, and
+the spec for creating them is in `claude/hubspot-contact-form-setup.md` in the
+project.
+
+Two consequences worth knowing. The second post is wasted work on every
+submission. And it costs a free spam filter: a real submission from this form
+**always** ends with four labelled lines (`CRM today:`, `Revenue team size:`,
+`Biggest RevOps struggle:`, `Timeline:`), so a spam post that lacks them is
+provably not from the form. That is both the diagnostic for which kind of
+spam this is, and something a HubSpot workflow could filter on.
+
+**Verified** with all five suites and a headless Chromium pass: the honeypot
+renders 1x1 at x -9999 with no horizontal page scroll, a submission inside
+four seconds posts nothing, a filled honeypot posts nothing, and a filled form
+left alone for five seconds posts once to the right endpoint.
 
 ## 22 November: new photos, /hubspot-reps, shimmer, and case studies on service pages
 

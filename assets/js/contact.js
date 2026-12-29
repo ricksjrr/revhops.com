@@ -128,6 +128,33 @@
     ['change_timeline', 'Timeline']
   ];
 
+  /* THE TWO TRAPS, added 29 December after a run of spam.
+
+     Worth being honest about what they do. This form posts to HubSpot's
+     public forms endpoint, and the portal id and form id are both in the
+     page source, so anything that has scraped them once can post straight
+     to HubSpot and never load this page at all. Neither trap below touches
+     that. What they stop is the commoner and dumber thing: a bot that
+     fetches the page, fills every input it finds and submits.
+
+     If the spam continues after these, that is the answer to which kind it
+     is, and the fix is to move the submission behind something that holds
+     a secret — see HANDOFF.md.
+
+     A tripped trap reports success and sends nothing. Silence teaches a
+     bot nothing about which field gave it away, and the person who could
+     somehow trip one is better served by a page that looks normal than by
+     an error naming the trick. */
+  var TRAP = 'rh_url';
+  var MIN_MS = (parseFloat(form.getAttribute('data-min-seconds')) || 0) * 1000;
+  var loadedAt = Date.now();
+
+  function trapped() {
+    var hp = form.elements[TRAP];
+    if (hp && hp.value) return true;
+    return Date.now() - loadedAt < MIN_MS;
+  }
+
   var btn = form.querySelector('[data-submit]');
   var btnLabel = btn ? btn.textContent : 'Send message';
   var errBox = form.querySelector('[data-form-error]');
@@ -206,6 +233,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (trapped()) { done(); return; }
     if (errBox) errBox.hidden = true;
     if (btn) { btn.disabled = true; btn.textContent = 'Sending'; }
 

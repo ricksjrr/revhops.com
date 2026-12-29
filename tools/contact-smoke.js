@@ -130,6 +130,27 @@ function build() {
     && [...form.elements['change_timeline'].options].some(o => /costing us money/.test(o.text))
     ? ok('the option text is the value HubSpot will receive') : bad('a dropdown option was reworded');
 
+  /* ---------- the two spam traps, 29 December ---------- */
+  const hp = form.elements['rh_url'];
+  const hpWrap = d.querySelector('.hp-field');
+  hp && hpWrap && hpWrap.contains(hp)
+    ? ok('the honeypot field is in the form') : bad('no honeypot');
+  /* `required` on a field nobody can see stops a real person submitting. */
+  !hp.hasAttribute('required') && hp.getAttribute('tabindex') === '-1'
+    && hp.getAttribute('autocomplete') === 'off'
+    && hpWrap.getAttribute('aria-hidden') === 'true'
+    ? ok('and it is out of the tab order, out of the a11y tree, not autofilled and not required')
+    : bad('the honeypot would trap a real person');
+  /* A name a browser autofills is how this trick locks people out. */
+  !/^(name|email|url|website|tel|phone|fax|organization|address.*)$/.test(hp.getAttribute('name'))
+    ? ok('and its name is not one a browser autofills') : bad('the honeypot is named ' + hp.getAttribute('name'));
+  /* Mid-form, because a bot that fills only the last input misses a trap
+     sitting in the last slot. */
+  [...form.querySelectorAll('input, select, textarea')].indexOf(hp) > 0
+    ? ok('and it is not the first field in the form') : bad('the honeypot is first, where a bot may skip it');
+  parseFloat(form.getAttribute('data-min-seconds')) >= 2
+    ? ok('the time trap is armed at ' + form.getAttribute('data-min-seconds') + 's')
+    : bad('data-min-seconds is ' + form.getAttribute('data-min-seconds'));
   const submit = form.querySelector('[data-submit]');
   submit && submit.classList.contains('btn')
     ? ok('the submit is a boxed button, because it requests something') : bad('submit is not a .btn');
@@ -195,15 +216,24 @@ function build() {
 }
 
 /* ---------- the submission ---------- */
-function submitWith(respond) {
+/* `opts.trap` fills the honeypot. `opts.armTimeTrap` leaves data-min-seconds
+   as the page ships it; every other case sets it to 0 first, because the
+   suite submits within milliseconds of loading and would otherwise trip the
+   time trap on every test rather than the one that is about it. The
+   attribute is read when the script runs, so it has to be changed before
+   w.eval. */
+function submitWith(respond, opts) {
+  opts = opts || {};
   const { w, d } = build();
   const calls = [];
   w.fetch = function (url, opt) {
     calls.push({ url: url, body: JSON.parse(opt.body) });
     return Promise.resolve({ ok: respond(calls.length) });
   };
+  if (!opts.armTimeTrap) d.querySelector('[data-contact-form]').setAttribute('data-min-seconds', '0');
   w.eval(js);
   const form = d.querySelector('[data-contact-form]');
+  if (opts.trap) form.elements['rh_url'].value = opts.trap;
   form.elements['firstname'].value = 'Dana';
   form.elements['lastname'].value = 'Reyes';
   form.elements['email'].value = 'dana@example.com';
@@ -227,6 +257,10 @@ function submitWith(respond) {
     const names = calls[0].body.fields.map(f => f.name);
     FIELDS.every(n => names.includes(n))
       ? ok('carrying all nine answers as their own fields') : bad('sent ' + names.join(', '));
+    /* The honeypot is not a HubSpot property and a payload naming it would
+       be rejected outright, taking every real submission with it. */
+    !names.includes('rh_url')
+      ? ok('and never the honeypot, which HubSpot has no property for') : bad('rh_url was sent to HubSpot');
     calls[0].body.fields.every(f => f.objectTypeId === '0-1')
       ? ok('typed as contact fields') : bad('a field has the wrong objectTypeId');
     calls[0].body.context.pageUri && calls[0].body.context.pageName
@@ -266,6 +300,25 @@ function submitWith(respond) {
     const btn = form.querySelector('[data-submit]');
     !btn.disabled && btn.textContent === 'Send message'
       ? ok('and the button comes back') : bad('the button is stuck at ' + JSON.stringify(btn.textContent));
+  }
+
+  /* ---------- the traps, in motion ---------- */
+  {
+    const { d, form, calls } = await submitWith(() => true, { trap: 'http://spam.example' });
+    calls.length === 0
+      ? ok('a filled honeypot sends nothing to HubSpot') : bad('the honeypot submission was posted');
+    form.hidden && !d.querySelector('[data-form-ok]').hidden
+      ? ok('and the bot is shown the ordinary sent state, so it learns nothing')
+      : bad('a tripped honeypot looks different from a real send');
+  }
+
+  {
+    /* The page ships data-min-seconds="4" and the suite submits at once. */
+    const { d, form, calls } = await submitWith(() => true, { armTimeTrap: true });
+    calls.length === 0
+      ? ok('a submission faster than the time trap sends nothing') : bad('the fast submission was posted');
+    form.hidden && !d.querySelector('[data-form-ok]').hidden
+      ? ok('and it too is shown the ordinary sent state') : bad('a tripped time trap looks different');
   }
 
   /* ---------- every internal link on the page resolves ---------- */
